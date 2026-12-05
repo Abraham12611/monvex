@@ -72,3 +72,11 @@ P0: the web app and keeper read accounts directly with `getProgramAccounts` (sma
 ## D-015 What we do not claim
 
 Not audited. Not safe for unrestricted deposits. Caps are tiny and disclosed. We do not claim to eliminate resolution risk in pm-AMM itself; we claim Lien loans do not depend on it.
+
+## D-016 Build venue: DECIDED
+
+The laptop (i5-10210U, 7.8 GB RAM) does not compile Rust/Anchor. All SBF builds and validator tests run on a GitHub Codespace (`monvex-dev`, 4 cores, 16 GB) driven from the laptop with `scripts/cs.ps1`; CI covers the pure-Rust math. Solana Playground was evaluated and rejected for the main build (Anchor 0.29-era crate set on the old SolPG; the new playground.solana.com is a TypeScript script runner). Details: `plan/03-tech/05-low-resource-build-workflow.md`.
+
+## D-017 Spike S1 result: DECIDED (fallback F1 not needed)
+
+A PDA signs pm-AMM `swap` by CPI. Requirements: PDA marked writable; custody owns USDC, YES and NO ATAs; `dao_usdc` ATA (off-curve owner) and `creator_usdc` ATA (market authority) supplied. Measured 446k-563k CU per sale (whole transaction), so liquidation has about 800k CU of headroom under the 1.4M cap.

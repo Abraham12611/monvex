@@ -35,6 +35,7 @@ Read in this order the first time. After that, jump by need.
 | 03 | `03-tech/02-repo-structure-and-conventions.md` | You are creating files or naming things |
 | 03 | `03-tech/03-environments-and-config.md` | You are setting up devnet/mainnet/localnet, keys, env vars |
 | 03 | `03-tech/04-testing-strategy.md` | You are writing tests or deciding what "done" means |
+| 03 | `03-tech/05-low-resource-build-workflow.md` | **You need to build or test anything heavy (it runs in the cloud)** |
 | 04 | `04-delivery/01-build-plan.md` | **You want to know what to do next** |
 | 04 | `04-delivery/02-risk-register.md` | You want to know what could sink the project and the spikes that retire it |
 | 04 | `04-delivery/03-submission-kit.md` | You are preparing README, video, write-ups, evidence |
