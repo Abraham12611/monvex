@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SPIKE S1 + S2 (partial): can a program-derived address sign pm-AMM `swap` by CPI,
  * and what does it cost in compute units?
  *
@@ -18,6 +18,7 @@ import {
 import {
   TOKEN_PROGRAM_ID,
   createAssociatedTokenAccountIdempotent,
+  getOrCreateAssociatedTokenAccount,
   createMint,
   getAccount,
   getAssociatedTokenAddressSync,
@@ -73,7 +74,7 @@ async function main() {
     [Buffer.from("cust"), payer.publicKey.toBuffer()],
     program.programId,
   );
-  const custodyUsdc = await createAssociatedTokenAccountIdempotent(conn, payer, usdc, custody, {}, TOKEN_PROGRAM_ID, undefined, true);
+  const custodyUsdc = (await getOrCreateAssociatedTokenAccount(conn, payer, usdc, custody, true)).address;
 
   const rows: Row[] = [];
   for (const seedBps of [5000, 1000, 9000]) {
@@ -88,8 +89,8 @@ async function main() {
 
     const yesMint: PublicKey = m.yesMint;
     const noMint: PublicKey = m.noMint;
-    const custodyYes = await createAssociatedTokenAccountIdempotent(conn, payer, yesMint, custody, {}, TOKEN_PROGRAM_ID, undefined, true);
-    const custodyNo = await createAssociatedTokenAccountIdempotent(conn, payer, noMint, custody, {}, TOKEN_PROGRAM_ID, undefined, true);
+    const custodyYes = (await getOrCreateAssociatedTokenAccount(conn, payer, yesMint, custody, true)).address;
+    const custodyNo = (await getOrCreateAssociatedTokenAccount(conn, payer, noMint, custody, true)).address;
 
     // 1) buy YES directly with the SDK (baseline compute cost)
     const buyAmount = 300_000_000; // 300 USDC
