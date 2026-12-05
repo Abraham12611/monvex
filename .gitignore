@@ -1,0 +1,26 @@
+# secrets and keys
+keys/
+*.keypair.json
+.env
+.env.*
+!.env.example
+
+# build outputs
+target/
+.next/
+node_modules/
+dist/
+*.tsbuildinfo
+.anchor/
+anchor/test-ledger/
+anchor/fixtures/*.so
+
+# local reference material (not ours to publish)
+Sample/
+
+# misc
+.DS_Store
+Thumbs.db
+evidence/tmp/
+risk-sim/__pycache__/
+*.log

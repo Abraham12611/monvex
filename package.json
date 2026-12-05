@@ -1,0 +1,14 @@
+{
+  "name": "monvex",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Borrow against your prediction. Keep your position.",
+  "license": "MIT",
+  "packageManager": "pnpm@10",
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "vectors": "python risk-sim/ref_model.py --check"
+  }
+}

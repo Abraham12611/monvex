@@ -1,0 +1,25 @@
+[toolchain]
+anchor_version = "1.2.2"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+pm_credit = "11111111111111111111111111111111"
+
+[programs.devnet]
+pm_credit = "11111111111111111111111111111111"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+# Replaced once the test runner is chosen in spike S1/S3.
+test = "pnpm exec tsx --test tests/*.ts"
+
+# Load the pm-AMM program (dumped from devnet by scripts/dump-pmamm.sh) into the local validator.
+[[test.genesis]]
+address = "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y"
+program = "fixtures/pm_amm.so"

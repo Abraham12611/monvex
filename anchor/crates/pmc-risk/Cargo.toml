@@ -1,0 +1,13 @@
+[package]
+name = "pmc-risk"
+version = "0.1.0"
+edition = "2021"
+description = "Pure-Rust risk and accounting math for Monvex (no Solana dependencies, host-testable in seconds)"
+license = "MIT"
+
+[lib]
+name = "pmc_risk"
+
+[dependencies]
+
+[dev-dependencies]

@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  # Fast job: pure-Rust risk math. No Solana toolchain needed.
+  risk-math:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: anchor
+      - name: fmt
+        working-directory: anchor
+        run: cargo fmt -p pmc-risk -- --check
+      - name: clippy
+        working-directory: anchor
+        run: cargo clippy -p pmc-risk -- -D warnings
+      - name: test
+        working-directory: anchor
+        run: cargo test -p pmc-risk
+
+  # Python reference model and golden vectors (cheap).
+  python-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy
+      - name: vectors are reproducible
+        run: |
+          if [ -f risk-sim/ref_model.py ]; then python risk-sim/ref_model.py --check; else echo "no reference model yet"; fi
