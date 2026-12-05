@@ -50,6 +50,19 @@ async function cuOf(provider: AnchorProvider, sig: string): Promise<number | nul
   return tx?.meta?.computeUnitsConsumed ?? null;
 }
 
+async function withRetry<T>(label: string, fn: () => Promise<T>, tries = 4): Promise<T> {
+  for (let i = 1; ; i++) {
+    try {
+      return await fn();
+    } catch (e: any) {
+      const msg = String(e?.message ?? e);
+      if (i >= tries || !/Blockhash not found|block height exceeded/i.test(msg)) throw e;
+      console.log(`${label}: retry ${i} after ${msg.split("\n")[0]}`);
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+  }
+}
+
 async function main() {
   const provider = AnchorProvider.env();
   const payer = (provider.wallet as any).payer as Keypair;
@@ -105,7 +118,7 @@ async function main() {
 
     // 3) CPI: our program sells them through pm-AMM with the PDA as signer
     const before = (await getAccount(conn, custodyUsdc)).amount;
-    const sellSig = await program.methods
+    const sellSig = await withRetry("cpi sell", () => program.methods
       .spikeSwap(DIR.YesToUsdc, new BN(yesBal.toString()), new BN(1))
       .accounts({
         payer: payer.publicKey,
@@ -124,7 +137,7 @@ async function main() {
         pmAmmProgram: PM_AMM,
       } as any)
       .preInstructions([ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 })])
-      .rpc({ commitment: "confirmed" });
+      .rpc({ commitment: "confirmed", skipPreflight: false }));
     const after = (await getAccount(conn, custodyUsdc)).amount;
     const received = after - before;
     const cpiSellCu = await cuOf(provider, sellSig);
