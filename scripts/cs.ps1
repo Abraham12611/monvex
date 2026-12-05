@@ -56,7 +56,7 @@ switch ($Action) {
   'bg'     {
     if (-not $Arg1) { throw 'bg needs a command' }
     $log = if ($Arg2) { $Arg2 } else { 'bg.log' }
-    Invoke-Remote "cd $Dir && setsid nohup bash -lc '$Arg1' < /dev/null > ~/$log 2>&1 & echo started -> ~/$log"
+    Invoke-Remote "setsid nohup bash -c 'cd $remoteRoot/$Dir && $Arg1' < /dev/null > ~/$log 2>&1 & echo started -> ~/$log"
   }
   'log'    {
     $n = if ($Arg2) { $Arg2 } else { '40' }
