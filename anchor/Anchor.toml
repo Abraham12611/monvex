@@ -1,4 +1,4 @@
-[toolchain]
+﻿[toolchain]
 anchor_version = "1.2.2"
 
 [features]
@@ -17,7 +17,7 @@ wallet = "~/.config/solana/id.json"
 
 [scripts]
 # Replaced once the test runner is chosen in spike S1/S3.
-test = "pnpm exec tsx --test tests/*.ts"
+test = "pnpm exec tsx tests/s1-spike.ts"
 
 # Load the pm-AMM program (dumped from devnet by scripts/dump-pmamm.sh) into the local validator.
 [[test.genesis]]

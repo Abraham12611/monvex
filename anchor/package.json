@@ -1,20 +1,28 @@
-{
-  "name": "@pmcredit/anchor-tests",
-  "private": true,
-  "version": "0.0.0",
-  "type": "commonjs",
-  "scripts": {
-    "test:s1": "tsx tests/s1-spike.ts"
-  },
-  "dependencies": {
-    "@anchor-lang/core": "^1.0.1",
-    "@pm-amm/sdk": "0.2.0",
-    "@solana/spl-token": "^0.4.14",
-    "@solana/web3.js": "^1.98.4"
-  },
-  "devDependencies": {
-    "@types/node": "^22.0.0",
-    "tsx": "^4.19.0",
-    "typescript": "^5.6.0"
-  }
+﻿{
+    "name":  "@pmcredit/anchor-tests",
+    "private":  true,
+    "version":  "0.0.0",
+    "type":  "commonjs",
+    "scripts":  {
+                    "test:s1":  "tsx tests/s1-spike.ts"
+                },
+    "dependencies":  {
+                         "@anchor-lang/core":  "^1.0.1",
+                         "@pm-amm/sdk":  "0.2.0",
+                         "@solana/spl-token":  "^0.4.14",
+                         "@solana/web3.js":  "^1.98.4"
+                     },
+    "devDependencies":  {
+                            "@types/node":  "^22.0.0",
+                            "tsx":  "^4.19.0",
+                            "typescript":  "^5.6.0"
+                        },
+    "pnpm":  {
+                 "onlyBuiltDependencies":  [
+                                               "esbuild",
+                                               "bigint-buffer",
+                                               "bufferutil",
+                                               "utf-8-validate"
+                                           ]
+             }
 }
