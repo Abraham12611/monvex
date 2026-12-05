@@ -92,7 +92,7 @@ mod tests {
     fn debt_rounds_against_the_borrower() {
         // index 1.0000000001 -> 1 unit of scaled debt is owed as 2 units (ceil).
         let idx = INDEX_SCALE + 100;
-        assert_eq!(debt_from_scaled(1, idx), Some(1));
+        assert_eq!(debt_from_scaled(1, idx), Some(2));
         let scaled = scaled_from_amount_up(1_000_000, idx).unwrap();
         let back = debt_from_scaled(scaled, idx).unwrap();
         assert!(back >= 1_000_000);
