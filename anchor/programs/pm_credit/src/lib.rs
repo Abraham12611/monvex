@@ -69,7 +69,8 @@ pub struct SpikeSwap<'info> {
     pub payer: Signer<'info>,
 
     /// CHECK: PDA with no data; it only signs the pm-AMM CPI.
-    #[account(seeds = [b"cust", payer.key().as_ref()], bump)]
+    /// pm-AMM marks `signer` as writable (mut), so the PDA must be writable here too.
+    #[account(mut, seeds = [b"cust", payer.key().as_ref()], bump)]
     pub custody: UncheckedAccount<'info>,
 
     /// CHECK: validated by pm-AMM.
