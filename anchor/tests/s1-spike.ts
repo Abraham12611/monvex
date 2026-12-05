@@ -65,7 +65,8 @@ async function main() {
   const payerUsdc = await createAssociatedTokenAccountIdempotent(conn, payer, usdc, payer.publicKey);
   await mintTo(conn, payer, usdc, payerUsdc, payer, 1_000_000n * 1_000_000n);
   // pm-AMM requires the DAO fee ATA to exist for this mint.
-  const daoUsdc = await createAssociatedTokenAccountIdempotent(conn, payer, usdc, PROTOCOL_DAO);
+  // PROTOCOL_DAO is off-curve (a PDA, likely a multisig vault), so allow off-curve owners.
+  const daoUsdc = (await getOrCreateAssociatedTokenAccount(conn, payer, usdc, PROTOCOL_DAO, true)).address;
 
   const client = PmAmmClient.fromProvider(provider, PM_AMM, usdc);
 
