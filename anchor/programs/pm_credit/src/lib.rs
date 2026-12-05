@@ -1,4 +1,4 @@
-//! Monvex `pm_credit` program.
+﻿//! Monvex `pm_credit` program.
 //!
 //! Phase 0 contents: SPIKE S1 only. It proves that a program-derived address
 //! (the future per-position custody authority) can sign pm-AMM `swap` by CPI.
@@ -8,7 +8,7 @@
 use anchor_lang::prelude::*;
 
 // Replaced by `anchor keys sync` once a program keypair exists.
-declare_id!("11111111111111111111111111111111");
+declare_id!("4LFeZaPt9HTiMHTCmbwE9D1K6RmuTP32Bsr4Cx6um44f");
 
 // Typed CPI into pm-AMM, generated from anchor/idls/pm_amm.json (taken unmodified from @pm-amm/sdk 0.2.0).
 declare_program!(pm_amm);

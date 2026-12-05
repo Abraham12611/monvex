@@ -6,10 +6,10 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-pm_credit = "11111111111111111111111111111111"
+pm_credit = "4LFeZaPt9HTiMHTCmbwE9D1K6RmuTP32Bsr4Cx6um44f"
 
 [programs.devnet]
-pm_credit = "11111111111111111111111111111111"
+pm_credit = "4LFeZaPt9HTiMHTCmbwE9D1K6RmuTP32Bsr4Cx6um44f"
 
 [provider]
 cluster = "localnet"
