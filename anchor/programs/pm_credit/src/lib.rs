@@ -1,114 +1,84 @@
-﻿//! Monvex `pm_credit` program.
+//! Monvex `pm_credit`: borrow USDC against pm-AMM YES/NO positions.
 //!
-//! Phase 0 contents: SPIKE S1 only. It proves that a program-derived address
-//! (the future per-position custody authority) can sign pm-AMM `swap` by CPI.
-//! The real instruction set is specified in plan/02-architecture/02-onchain-program.md
-//! and replaces this spike in Phase 1.
+//! Spec: plan/02-architecture/02-onchain-program.md and 03-risk-engine.md.
+//! Risk math lives in the pure-Rust crate `pmc-risk` (bit-exact with risk-sim/int_model.py).
 
 use anchor_lang::prelude::*;
 
-// Replaced by `anchor keys sync` once a program keypair exists.
 declare_id!("4LFeZaPt9HTiMHTCmbwE9D1K6RmuTP32Bsr4Cx6um44f");
 
-// Typed CPI into pm-AMM, generated from anchor/idls/pm_amm.json (taken unmodified from @pm-amm/sdk 0.2.0).
+// Typed CPI into pm-AMM, generated from anchor/idls/pm_amm.json (from @pm-amm/sdk 0.2.0).
 declare_program!(pm_amm);
-use pm_amm::{cpi::accounts::Swap, program::PmAmm, types::SwapDirection};
+
+pub mod errors;
+pub mod events;
+pub mod instructions;
+pub mod state;
+pub mod util;
+
+pub use instructions::*;
+pub use state::Params;
 
 #[program]
 pub mod pm_credit {
     use super::*;
 
-    /// SPIKE S1: sell or buy through pm-AMM with a PDA as the swap signer.
-    /// `direction`: 0 UsdcToYes, 1 UsdcToNo, 2 YesToUsdc, 3 NoToUsdc, 4 YesToNo, 5 NoToYes.
-    pub fn spike_swap(
-        ctx: Context<SpikeSwap>,
-        direction: u8,
-        amount_in: u64,
-        min_output: u64,
-    ) -> Result<()> {
-        let dir = match direction {
-            0 => SwapDirection::UsdcToYes,
-            1 => SwapDirection::UsdcToNo,
-            2 => SwapDirection::YesToUsdc,
-            3 => SwapDirection::NoToUsdc,
-            4 => SwapDirection::YesToNo,
-            5 => SwapDirection::NoToYes,
-            _ => return err!(SpikeError::BadDirection),
-        };
-
-        let payer = ctx.accounts.payer.key();
-        let bump = ctx.bumps.custody;
-        let seeds: &[&[u8]] = &[b"cust", payer.as_ref(), &[bump]];
-        let signer_seeds = &[seeds];
-
-        let cpi_ctx = CpiContext::new_with_signer(
-            ctx.accounts.pm_amm_program.key(),
-            Swap {
-                signer: ctx.accounts.custody.to_account_info(),
-                market: ctx.accounts.market.to_account_info(),
-                collateral_mint: ctx.accounts.collateral_mint.to_account_info(),
-                yes_mint: ctx.accounts.yes_mint.to_account_info(),
-                no_mint: ctx.accounts.no_mint.to_account_info(),
-                vault: ctx.accounts.vault.to_account_info(),
-                user_collateral: ctx.accounts.custody_usdc.to_account_info(),
-                user_yes: ctx.accounts.custody_yes.to_account_info(),
-                user_no: ctx.accounts.custody_no.to_account_info(),
-                dao_usdc: ctx.accounts.dao_usdc.to_account_info(),
-                creator_usdc: Some(ctx.accounts.creator_usdc.to_account_info()),
-                token_program: ctx.accounts.token_program.to_account_info(),
-            },
-            signer_seeds,
-        );
-        pm_amm::cpi::swap(cpi_ctx, dir, amount_in, min_output)
+    // ---- admin ----
+    pub fn init_config(ctx: Context<InitConfig>, params: Params, guardian: Pubkey) -> Result<()> {
+        instructions::admin::init_config_handler(ctx, params, guardian)
     }
-}
+    pub fn init_pool(ctx: Context<InitPool>) -> Result<()> {
+        instructions::admin::init_pool_handler(ctx)
+    }
+    pub fn set_params(ctx: Context<AdminOnly>, params: Params) -> Result<()> {
+        instructions::admin::set_params_handler(ctx, params)
+    }
+    pub fn set_flags(ctx: Context<AdminOrGuardian>, paused_borrow: bool, paused_all: bool) -> Result<()> {
+        instructions::admin::set_flags_handler(ctx, paused_borrow, paused_all)
+    }
+    pub fn list_market(ctx: Context<ListMarket>, borrow_cutoff_secs: u32, force_close_secs: u32, max_collateral: u64, max_debt: u64) -> Result<()> {
+        instructions::admin::list_market_handler(ctx, borrow_cutoff_secs, force_close_secs, max_collateral, max_debt)
+    }
+    pub fn set_listing(ctx: Context<SetListing>, status: u8, max_collateral: u64, max_debt: u64) -> Result<()> {
+        instructions::admin::set_listing_handler(ctx, status, max_collateral, max_debt)
+    }
 
-#[derive(Accounts)]
-pub struct SpikeSwap<'info> {
-    #[account(mut)]
-    pub payer: Signer<'info>,
+    // ---- lender ----
+    pub fn supply(ctx: Context<Supply>, amount: u64) -> Result<()> {
+        instructions::lender::supply_handler(ctx, amount)
+    }
+    pub fn withdraw(ctx: Context<Withdraw>, shares: u64) -> Result<()> {
+        instructions::lender::withdraw_handler(ctx, shares)
+    }
 
-    /// CHECK: PDA with no data; it only signs the pm-AMM CPI.
-    /// pm-AMM marks `signer` as writable (mut), so the PDA must be writable here too.
-    #[account(mut, seeds = [b"cust", payer.key().as_ref()], bump)]
-    pub custody: UncheckedAccount<'info>,
+    // ---- borrower ----
+    pub fn open_position(ctx: Context<OpenPosition>, side: u8) -> Result<()> {
+        instructions::borrower::open_position_handler(ctx, side)
+    }
+    pub fn deposit_collateral(ctx: Context<DepositCollateral>, amount: u64) -> Result<()> {
+        instructions::borrower::deposit_collateral_handler(ctx, amount)
+    }
+    pub fn borrow(ctx: Context<Borrow>, amount: u64) -> Result<()> {
+        instructions::borrower::borrow_handler(ctx, amount)
+    }
+    pub fn repay(ctx: Context<Repay>, amount: u64) -> Result<()> {
+        instructions::borrower::repay_handler(ctx, amount)
+    }
+    pub fn withdraw_collateral(ctx: Context<WithdrawCollateral>, amount: u64) -> Result<()> {
+        instructions::borrower::withdraw_collateral_handler(ctx, amount)
+    }
+    pub fn close_position(ctx: Context<ClosePosition>) -> Result<()> {
+        instructions::borrower::close_position_handler(ctx)
+    }
 
-    /// CHECK: validated by pm-AMM.
-    #[account(mut)]
-    pub market: UncheckedAccount<'info>,
-    /// CHECK: validated by pm-AMM.
-    pub collateral_mint: UncheckedAccount<'info>,
-    /// CHECK: validated by pm-AMM.
-    #[account(mut)]
-    pub yes_mint: UncheckedAccount<'info>,
-    /// CHECK: validated by pm-AMM.
-    #[account(mut)]
-    pub no_mint: UncheckedAccount<'info>,
-    /// CHECK: validated by pm-AMM.
-    #[account(mut)]
-    pub vault: UncheckedAccount<'info>,
-    /// CHECK: custody-owned token account, validated by pm-AMM.
-    #[account(mut)]
-    pub custody_usdc: UncheckedAccount<'info>,
-    /// CHECK: custody-owned token account, validated by pm-AMM.
-    #[account(mut)]
-    pub custody_yes: UncheckedAccount<'info>,
-    /// CHECK: custody-owned token account, validated by pm-AMM.
-    #[account(mut)]
-    pub custody_no: UncheckedAccount<'info>,
-    /// CHECK: validated by pm-AMM.
-    #[account(mut)]
-    pub dao_usdc: UncheckedAccount<'info>,
-    /// CHECK: validated by pm-AMM.
-    #[account(mut)]
-    pub creator_usdc: UncheckedAccount<'info>,
-
-    pub token_program: Program<'info, anchor_spl::token::Token>,
-    pub pm_amm_program: Program<'info, PmAmm>,
-}
-
-#[error_code]
-pub enum SpikeError {
-    #[msg("direction must be 0..=5")]
-    BadDirection,
+    // ---- keeper (permissionless) ----
+    pub fn poke(ctx: Context<Poke>) -> Result<()> {
+        instructions::keeper::poke_handler(ctx)
+    }
+    pub fn liquidate(ctx: Context<Liquidate>, amount: u64, min_output: u64) -> Result<()> {
+        instructions::keeper::liquidate_handler(ctx, amount, min_output)
+    }
+    pub fn settle_resolved(ctx: Context<SettleResolved>) -> Result<()> {
+        instructions::keeper::settle_resolved_handler(ctx)
+    }
 }
