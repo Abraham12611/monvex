@@ -123,7 +123,15 @@ async function main() {
       console.log(`  ${ok ? "ok  " : "FAIL"} ${id}: refused (${ok ? code : got.slice(0, 200)})`);
     }
   }
-  const ev = (list: any[], name: string) => list.find((e) => e.name === name || e.name === name.charAt(0).toLowerCase() + name.slice(1))?.data;
+  // Anchor TS may return event fields in snake_case or camelCase; normalise to camelCase.
+  const camel = (k: string) => k.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
+  const ev = (list: any[], name: string) => {
+    const hit = list.find((e) => e.name === name || e.name === name.charAt(0).toLowerCase() + name.slice(1));
+    if (!hit) return undefined;
+    const o: any = {};
+    for (const [k, v] of Object.entries(hit.data)) o[camel(k)] = v;
+    return o;
+  };
   const s = (v: any) => (v === undefined || v === null ? "" : v.toString());
 
   // ------------------------------------------------------------------ setup
@@ -216,7 +224,7 @@ async function main() {
   await expectErr("E07-refuse-over-limit", "ExceedsBorrowLimit", () =>
     program.methods.borrow(new BN(Math.floor(limit * 1.2))).accountsPartial(borrowAccounts(borrower.publicKey, listingA, posA, marketA)).preInstructions([CU]).signers([borrower]).rpc());
   await step("E08-borrow-90pct", () =>
-    program.methods.borrow(new BN(Math.floor(limit * 0.9) - 1_000_000)).accountsPartial(borrowAccounts(borrower.publicKey, listingA, posA, marketA)).preInstructions([CU]).signers([borrower]).rpc(),
+    program.methods.borrow(new BN(Math.max(1_000_000, Math.floor(limit * 0.9) - 1_000_000))).accountsPartial(borrowAccounts(borrower.publicKey, listingA, posA, marketA)).preInstructions([CU]).signers([borrower]).rpc(),
     (e) => ({ amount: fmt(ev(e, "Borrowed")?.amount ?? 0), debtAfter: fmt(ev(e, "Borrowed")?.debtAfter ?? 0), borrowLimit: fmt(ev(e, "Borrowed")?.borrowLimit ?? 0) }));
 
   const repayAccounts = (payer: PublicKey, listing: PublicKey, position: PublicKey) => ({
@@ -319,7 +327,7 @@ async function main() {
   const liqB2 = liqAccounts(listingB, p2.pos, borrower2.publicKey, marketB, mBAcc.yesMint, mBAcc.noMint, mBAcc.vault, p2.cust);
   await expectErr("E22-refuse-liquidation-after-end", "MarketEnded", () =>
     program.methods.liquidate(new BN(p2.bal.toString()), new BN(0)).accountsPartial(liqB2).preInstructions([CU]).rpc());
-  await step("E23-resolve-yes (pm-AMM authority)", async () => adminPm.send.resolveMarket(marketB, { yes: {} } as any));
+  await step("E23-resolve-yes (pm-AMM authority)", async () => adminPm.send.resolveMarket(marketB, "yes" as any));
   await step("E24-settle-resolved", () =>
     program.methods.settleResolved().accountsPartial({
       caller: admin.publicKey, config: configPda, pool: poolPda, vault: vaultPda, listing: listingB, position: p2.pos, owner: borrower2.publicKey,
