@@ -1,4 +1,4 @@
-[workspace]
+﻿[workspace]
 members = ["programs/*", "crates/*"]
 resolver = "2"
 
@@ -6,6 +6,9 @@ resolver = "2"
 overflow-checks = true
 lto = "fat"
 codegen-units = 1
+# Smaller binary = less devnet rent to deploy (program rent scales with size).
+opt-level = "z"
+strip = true
 
 [profile.release.build-override]
 opt-level = 3
