@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Buffer } from "buffer";
 if (typeof window !== "undefined" && !(window as any).Buffer) (window as any).Buffer = Buffer;
@@ -58,7 +58,7 @@ function Inner({ children }: { children: React.ReactNode }) {
   // A connected browser wallet takes priority over the burner.
   const signer: Signer | null = useMemo(() => {
     if (wallet.publicKey && wallet.signTransaction) return { publicKey: wallet.publicKey, signTransaction: wallet.signTransaction as any };
-    if (burner) return { publicKey: burner.publicKey, signTransaction: async (tx) => { tx.partialSign(burner); return tx; } };
+    if (burner) return { publicKey: burner.publicKey, signTransaction: async (tx: Transaction) => { tx.partialSign(burner); return tx; } };
     return null;
   }, [wallet.publicKey, wallet.signTransaction, burner]);
   const mode = wallet.publicKey ? "wallet" : burner ? "burner" : "none";
@@ -83,7 +83,7 @@ function Inner({ children }: { children: React.ReactNode }) {
         pushToast({ kind: "err", text: "Connect a wallet or create a demo wallet first." });
         return null;
       }
-      const id = pushToast({ kind: "pending", text: `${label}…` });
+      const id = pushToast({ kind: "pending", text: `${label}â€¦` });
       try {
         const tx = new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: cu }), ...ixs);
         tx.feePayer = signer.publicKey;
