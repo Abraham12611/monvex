@@ -80,3 +80,27 @@ The laptop (i5-10210U, 7.8 GB RAM) does not compile Rust/Anchor. All SBF builds 
 ## D-017 Spike S1 result: DECIDED (fallback F1 not needed)
 
 A PDA signs pm-AMM `swap` by CPI. Requirements: PDA marked writable; custody owns USDC, YES and NO ATAs; `dao_usdc` ATA (off-curve owner) and `creator_usdc` ATA (market authority) supplied. Measured 446k-563k CU per sale (whole transaction), so liquidation has about 800k CU of headroom under the 1.4M cap.
+
+## D-018 Valuation: exact pm-AMM sale bound, EMA in z-space: DECIDED (supersedes D-009)
+
+Reading pm-AMM `swap.rs` / `pm_math.rs` shows YES->USDC has a closed form: new quantile `z' = z - c/L_eff` and proceeds `= L_eff * (F(z) - F(z')) = c * average price`, with `F(u) = u*Phi(u) + phi(u)`. So `c * Phi(z - c/L_eff)` is a tight, provable lower bound of the sale (before the 2% fee). Monvex uses that (no vendored pm-AMM math, no loose bound). The EMA is kept on the quantile z (monotone in price, so `min(spot, ema)` is unchanged) which removes the need for an inverse-normal on-chain. Normal CDF/PDF come from 1,025-entry tables (max price error 7.4e-6). Rust, TypeScript and Python agree bit for bit on 5,000 vectors.
+
+## D-019 Program calls pm-AMM `accrue` itself: DECIDED
+
+`borrow`, `withdraw_collateral`, `liquidate`, `poke` and `list_market` CPI `accrue` first, then require `market.last_accrual_ts == now`. Clients need no extra instruction; stale reserves cannot be used.
+
+## D-020 Liquidation incentive first; slippage floor 50%: DECIDED
+
+Waterfall pays the caller incentive (3% unhealthy, 0.5% maturity) before debt, so partial and underwater liquidations stay attractive. The EMA-relative sale floor (borrower protection against sandwiches) is set to 50% so a genuine crash cannot block liquidations for long; the per-position depth cap (5% of L_eff) limits what a sandwich can extract.
+
+## D-021 Cut: parameter timelock queue: DECIDED (cut line 4)
+
+`set_params` applies immediately (admin only). Guardian can only pause / wind down / lower caps. Disclosed in RISKS.md.
+
+## D-022 Devnet stress parameters: DECIDED (devnet only)
+
+Devnet uses k = 2.0 over a 30-minute horizon so the 3-hour demo market can lend; the mainnet proposal is k = 5.0 over 2 hours with LTV 50/75 and a 10% jump buffer. Both are reported in `risk-sim/results/montecarlo.md`.
+
+## D-023 Hosting: DECIDED
+
+Web on Vercel (https://monvex-two.vercel.app), builds on Vercel's servers. Keeper as a scheduled GitHub Action (5h50m windows every 6 h) because the Codespace sleeps when idle.

@@ -7,9 +7,9 @@ Update this file at every checkpoint. Columns: ID, task, status, started, done, 
 
 | Gate | Time (CET) | Condition | Status | Actual time | Notes |
 |---|---|---|---|---|---|
-| G0 | Sat 19:00 | Spikes S1, S2, S3, S5 resolved; D-009 recorded | [ ] | | |
-| G1 | Sun 01:00 | Vertical slice works on local and devnet; tag v0.1-slice | [ ] | | |
-| G2 | Sun 15:00 | Vectors green; fuzz green; Monte Carlo v1 | [ ] | | |
+| G0 | Sat 19:00 | Spikes S1, S2, S3, S5 resolved; D-009 recorded | [x] | Sun 08:10 | late (overnight) |
+| G1 | Sun 01:00 | Vertical slice works on local and devnet; tag v0.1-slice | [~] | Sun 09:30 | local 30/30 PASS; devnet blocked on SOL |
+| G2 | Sun 15:00 | Vectors green; fuzz green; Monte Carlo v1 | [~] | | vectors green (Rust+TS); Monte Carlo running; no fuzz yet |
 | G3 | Sun 20:00 | Keeper liquidates on devnet; heartbeat | [ ] | | |
 | G4 | Mon 12:00 | Judge path under 60 s on deployed devnet app | [ ] | | |
 | G5 | Mon 17:00 | Feature freeze; stretch decision | [ ] | | |
@@ -25,64 +25,64 @@ Update this file at every checkpoint. Columns: ID, task, status, started, done, 
 | P0.2 | Repo scaffold | [x] | 15:30 | 16:20 | private repo github.com/Abraham12611/monvex; CI for pmc-risk + reference model |
 | P0.3 | S1 IDL + CPI swap from PDA (or Fallback F1) | [x] | 16:30 | 17:05 | **PASS.** `declare_program!(pm_amm)` from IDL in `@pm-amm/sdk@0.2.0`; PDA signer must be `mut`; `tests/s1-spike.ts`; commit 741a054 |
 | P0.4 | S3 local harness with pm-AMM binary | [x] | 16:40 | 17:05 | `anchor test --validator legacy`; pm-AMM + Metaplex metadata dumped from devnet into `anchor/fixtures/` (surfpool not installed) |
-| P0.5 | S2 CU measurements and D-009 | [ ] | | | |
-| P0.6 | S5 Market decode and accrue semantic | [ ] | | | |
-| P0.7 | S4 devnet funding | [ ] | | | |
+| P0.5 | S2 CU measurements and D-009 | [x] | | Sun 08:10 | superseded by D-018 (exact closed-form sale bound) |
+| P0.6 | S5 Market decode and accrue semantic | [x] | | Sun 08:00 | accrue sets last_accrual_ts=now when shares>0 (source read); decode via declare_program types |
+| P0.7 | S4 devnet funding | [!] | Sun 09:40 | | RPC airdrop closed on devnet (HTTP 410); pm-AMM faucet SOL reserve empty; needs faucet.solana.com (user) |
 | P0.8 | Name decision | [x] | | 15:15 | **Monvex** (user). Note: unrelated retail "Monvex" trading sites exist (monvex.net, monvexapp.com); pick a distinct domain |
-| P0.9 | Reference model + g-table skeleton | [~] | 16:25 | | `risk-sim/ref_model.py` reproduces the plan tables (`--check` OK); g-table generator pending |
+| P0.9 | Reference model + tables | [x] | | Sun 08:20 | int_model.py (source of truth), gen_tables.py, gen_vectors.py (5,000 vectors) |
 
 ### Phase 1: vertical slice
 | ID | Task | Status | Started | Done | Evidence |
 |---|---|---|---|---|---|
-| P1.1 | Program skeleton compiles | [ ] | | | |
-| P1.2 | init_config, init_pool (T-001) | [ ] | | | |
-| P1.3 | supply/withdraw (T-010..012) | [ ] | | | |
-| P1.4 | list_market + MarketView (T-002) | [ ] | | | |
-| P1.5 | custody + collateral ix | [ ] | | | |
-| P1.6 | borrow/repay v0 (T-020..022) | [ ] | | | |
-| P1.7 | liquidate v0 (T-030, T-031) | [ ] | | | |
-| P1.8 | scenario script (local) | [ ] | | | |
+| P1.1 | Program skeleton compiles | [x] | | Sun 08:50 | full program compiled first try |
+| P1.2 | init_config, init_pool (T-001) | [x] | | Sun 09:30 | evidence/local-lifecycle.json E00 |
+| P1.3 | supply/withdraw (T-010..012) | [x] | | Sun 09:30 | E02, E15 (withdraw with interest) |
+| P1.4 | list_market + MarketView (T-002) | [x] | | Sun 09:30 | E01, E17 |
+| P1.5 | custody + collateral ix | [x] | | Sun 09:30 | E04, E05, E10, E11 |
+| P1.6 | borrow/repay (real valuation, not v0) | [x] | | Sun 09:30 | E06-E09, refusal E07 |
+| P1.7 | liquidate (T-030, T-031) | [x] | | Sun 09:30 | E12 refused healthy, E14 unhealthy liquidation via pm-AMM CPI |
+| P1.8 | scenario script (local) | [x] | | Sun 09:30 | anchor/tests/lifecycle.ts 30/30 |
 | P1.9 | devnet deploy + smoke; tag v0.1-slice | [ ] | | | |
 
 ### Phase 2: risk engine and safety
 | ID | Task | Status | Started | Done | Evidence |
 |---|---|---|---|---|---|
-| P2.1 | g-table + tests | [ ] | | | |
-| P2.2 | reference model + 10k vectors | [ ] | | | |
-| P2.3 | risk::value (Plan B/A) vs vectors | [ ] | | | |
-| P2.4 | EMA + poke_market (T-003, T-028) | [ ] | | | |
-| P2.5 | phases + maturity close (T-023, T-033, T-037) | [ ] | | | |
-| P2.6 | limits: depth, range, caps, util (T-024, T-025, T-029) | [ ] | | | |
-| P2.7 | interest + bad-debt waterfall (T-027, T-032) | [ ] | | | |
+| P2.1 | normal tables + tests | [x] | | Sun 08:20 | |
+| P2.2 | reference model + vectors | [x] | | Sun 08:20 | 5,000 vectors; Rust 5/5 suites, TS 6/6 |
+| P2.3 | risk valuation vs vectors | [x] | | Sun 08:45 | bit-exact |
+| P2.4 | EMA + poke | [x] | | Sun 09:30 | |
+| P2.5 | phases + maturity close | [x] | | Sun 09:30 | E20 cutoff refusal, E21 maturity close, E22 after-end refusal |
+| P2.6 | limits: depth, range, caps, util | [~] | | | implemented; no dedicated negative tests yet |
+| P2.7 | interest + bad-debt waterfall | [~] | | | interest verified (lender withdraw > principal); bad-debt path not exercised on-chain yet |
 | P2.8 | EMA-floor regimes (T-035) | [ ] | | | |
-| P2.9 | admin safety: timelock, guardian (T-042, T-043) | [ ] | | | |
+| P2.9 | admin safety | [-] | | | cut line 4: no timelock queue (D-021); guardian pause implemented |
 | P2.10 | partial liquidation (T-034) | [ ] | | | |
-| P2.11 | settle_resolved (T-036) | [ ] | | | |
+| P2.11 | settle_resolved (T-036) | [x] | | Sun 09:30 | E23 resolve via pm-AMM, E24 settle: 957.84 proceeds |
 | P2.12 | fuzz + property tests (T-050, T-051) | [ ] | | | |
 | P2.13 | Monte Carlo v1 + parameter selection | [ ] | | | |
 
 ### Phase 3: SDK, keeper, scripts, indexer
 | ID | Task | Status | Started | Done | Evidence |
 |---|---|---|---|---|---|
-| P3.1 | SDK scaffold from IDLs | [ ] | | | |
-| P3.2 | risk.ts port + vectors | [ ] | | | |
-| P3.3 | tx builders (simulate-first, ALT) | [ ] | | | |
+| P3.1 | SDK client | [x] | | Sun 10:30 | packages/sdk/src/client.ts |
+| P3.2 | risk.ts port + vectors | [x] | | Sun 10:00 | vitest 6/6 |
+| P3.3 | tx builders | [x] | | Sun 10:30 | no ALT needed (liquidate fits a legacy tx) |
 | P3.4 | scripts (deploy, init, ALT, markets, seed, faucet-many) | [ ] | | | |
-| P3.5 | keeper | [ ] | | | |
+| P3.5 | keeper | [~] | | | apps/keeper + GitHub Action; untested until devnet deploy |
 | P3.6 | indexer v1 (optional) | [ ] | | | |
 
 ### Phase 4: web
 | ID | Task | Status | Started | Done | Evidence |
 |---|---|---|---|---|---|
-| P4.1 | scaffold, brand, wallets, rpc | [ ] | | | |
-| P4.2 | markets list + detail | [ ] | | | |
-| P4.3 | BorrowPanel | [ ] | | | |
-| P4.4 | positions + actions + runway | [ ] | | | |
-| P4.5 | earn | [ ] | | | |
-| P4.6 | liquidations board + keeper status | [ ] | | | |
-| P4.7 | risk page + calculator | [ ] | | | |
-| P4.8 | demo page + API routes | [ ] | | | |
-| P4.9 | landing + docs | [ ] | | | |
+| P4.1 | scaffold, brand, wallets, rpc | [x] | | Sun 11:30 | burner + wallet-adapter |
+| P4.2 | markets list + detail | [x] | | Sun 11:30 | |
+| P4.3 | BorrowPanel | [x] | | Sun 11:30 | |
+| P4.4 | positions + actions + runway | [x] | | Sun 11:30 | |
+| P4.5 | earn | [x] | | Sun 11:30 | |
+| P4.6 | liquidations board | [x] | | Sun 11:30 | |
+| P4.7 | risk page + calculator | [x] | | Sun 11:30 | |
+| P4.8 | demo page + API routes | [x] | | Sun 11:30 | faucet proxy, chaos |
+| P4.9 | landing | [x] | | Sun 11:30 | live https://monvex-two.vercel.app |
 | P4.10 | evidence + admin pages (optional) | [ ] | | | |
 | P4.11 | e2e + accessibility | [ ] | | | |
 
@@ -187,3 +187,8 @@ Risks changed: none yet.
 Done: name Monvex; repo + CI; cloud build box (Codespace, 4c/16GB) driven by `scripts/cs.ps1`; toolchain; pm-AMM IDL; **S1 PASS** (PDA-signed pm-AMM swap via CPI); S2 compute: 446k-563k CU per CPI sale; reference model checks the plan's numbers.
 Findings: (1) pm-AMM swap `signer` is writable, so custody PDAs must be `mut`. (2) PROTOCOL_DAO is off-curve. (3) pm-AMM needs Metaplex Token Metadata on local validators. (4) Anchor 1.2 defaults to surfpool; we use `--validator legacy`.
 Next: S5 (Market decode + accrue), finish S2 (Plan B bound vs exact, CU of valuation), then Phase 1.
+
+### 2026-12-06 12:00
+Done: integer risk engine (Python truth, Rust + TS bit-exact on 5,000 vectors); full pm_credit program (17 instructions); local lifecycle 30/30 PASS against the real pm-AMM binary (borrow, refusals, liquidation via CPI, maturity close, settle after resolution); size-optimised build (468 KB); SDK client; web app live on Vercel; keeper + scheduled runner; devnet bootstrap script.
+Blocked: devnet SOL (RPC airdrop closed; needs faucet.solana.com with the user's browser) for address `4ACQRcNSQjk2BZ8TCPxDtjDbk821yETQhmqu36UbERmc`.
+Next: deploy to devnet as soon as SOL lands; run devnet-setup; evidence run on devnet; keeper secret; README/RISKS; videos.
