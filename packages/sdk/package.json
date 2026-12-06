@@ -1,0 +1,25 @@
+{
+  "name": "@pmcredit/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monvex SDK: accounts, instruction builders, and the bit-exact risk engine",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.0.1",
+    "@pm-amm/sdk": "0.2.0",
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.98.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}

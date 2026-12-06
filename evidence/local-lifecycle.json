@@ -1,0 +1,241 @@
+{
+  "generatedAt": "2026-12-06T07:28:10.025Z",
+  "cluster": "localnet (solana-test-validator + pm-AMM dumped from devnet)",
+  "programId": "4LFeZaPt9HTiMHTCmbwE9D1K6RmuTP32Bsr4Cx6um44f",
+  "pmAmmProgramId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+  "pool": {
+    "borrowIndex": "1000000303281",
+    "reserve": "0.000001",
+    "badDebt": "0.000000",
+    "totalInterest": "0.000012"
+  },
+  "failures": 0,
+  "steps": [
+    {
+      "id": "E00-init-config",
+      "ok": true,
+      "signature": "5ampgPbhFGftXBrpTxsvWPBZXhZ8vEKaVfCPcPEZ7oACDBYRV7s1yj7EzMcMb8CGEhidnBsYG8xK7tJxLk4oRVBG",
+      "cu": 8193
+    },
+    {
+      "id": "E00-init-pool",
+      "ok": true,
+      "signature": "wsHh78czusQeKM5ANVa6XknjBTfVNig8irL7K85fghw9YdUXEYDSp1uqa65vgZ9MtJB3kbhC67WEgGABHEJpWG3",
+      "cu": 35451
+    },
+    {
+      "id": "E01-list-market",
+      "ok": true,
+      "signature": "4f7ELv4qYLzF5sktE7hXupznGyaaup62DfKm1Tpaf7m51zsrEWagpxMSzvgPtSZ6jEz8AkwV87uTJ1ipFLxBZm1N",
+      "cu": 21068
+    },
+    {
+      "id": "E02-supply",
+      "ok": true,
+      "signature": "22PoWpZKTrAyykezQZfq33RLyttGg1SvzMs8xUhiLWpeaN7Q3PDxaybfhFV5Aiy22uKVRW2pWn9xFadK7ndejWLE",
+      "cu": 56369,
+      "numbers": {
+        "amount": "10000.000000",
+        "shares": "10000.000000"
+      }
+    },
+    {
+      "id": "E03-take-position-pmamm-swap",
+      "ok": true,
+      "signature": "5rxtkyNnVzuFTCLfFXonmpKBwBqETQL2HYBhzDPRMbNLoQPGBMuHFB4bvmr2Vwvs11oJ2KfZT1K6wDVHVmtENcKE",
+      "cu": 638620
+    },
+    {
+      "id": "E04-open-position",
+      "ok": true,
+      "signature": "5QDU23eKeEhBCLJrcebt3CreuJWusgzwSYNqTJDoR571R5aDqRyAhetew6tSJ5yp6pDsQitrqsfKTuFARUYuLAiV",
+      "cu": 91682
+    },
+    {
+      "id": "E05-deposit-collateral",
+      "ok": true,
+      "signature": "4QmAQBrkK41fqM1ytdQmNgyc877h3H1rBKA2y3YUyA5H56TgEHMeidLwG7pgUokxTQ4b5LfFe9dZtho3rbW2XoCo",
+      "cu": 19108
+    },
+    {
+      "id": "E06-borrow-probe-1usdc",
+      "ok": true,
+      "signature": "3CLcyTrberbMQE6nQSFiFGMrSQ1HWe8QeiRkt7sRHo1fngn8nQeyXqUsHUzGNm8bjQcG3iMXjhRaCFJ7BhumYoC1",
+      "cu": 457868,
+      "numbers": {
+        "debtAfter": "1.000000",
+        "borrowLimit": "414.999046",
+        "liqValue": "553.332061"
+      }
+    },
+    {
+      "id": "E07-refuse-over-limit",
+      "ok": true,
+      "error": "refused with ExceedsBorrowLimit"
+    },
+    {
+      "id": "E08-borrow-90pct",
+      "ok": true,
+      "signature": "4QfrgJxTpyDhstPjCjL2ZnfdZn9ymGdEvVkH87Q5eSY25ofVCEaP8WzbWv8sNd57FbruGH4NKjLf1nkj6nXPmkZ2",
+      "cu": 40982,
+      "numbers": {
+        "amount": "372.499141",
+        "debtAfter": "373.499142",
+        "borrowLimit": "415.053288"
+      }
+    },
+    {
+      "id": "E09-repay-partial",
+      "ok": true,
+      "signature": "sgwS4aVw57Mc9mAMvfg889DVo1RZVFc1kwuSz7NnX2WtX6cYREat17DmBoFSPvKArY7jCxebfX756L4K13Npnu5",
+      "cu": 21402,
+      "numbers": {
+        "amount": "20.000000",
+        "debtAfter": "353.499143"
+      }
+    },
+    {
+      "id": "E10-refuse-unsafe-withdraw",
+      "ok": true,
+      "error": "refused with ExceedsBorrowLimit"
+    },
+    {
+      "id": "E11-withdraw-small",
+      "ok": true,
+      "signature": "4xp5gweFzZ3RcZLPYB8kNZxrJbiRngGjh6iRSAGgCN7QZwcno9YabMPgqDkSBHo28iGjvBaHJhSCk1d6YRCkDvWB",
+      "cu": 454315
+    },
+    {
+      "id": "E12-refuse-healthy-liquidation",
+      "ok": true,
+      "error": "refused with PositionHealthy"
+    },
+    {
+      "id": "E13-shock-buy-no",
+      "ok": true,
+      "signature": "2A5d6EqVHoijbWURkwZM8bEdS2oMViYN5xcjncDVXEmPBHLAiMEJVJ7D6pDcUnXryJn7gTgfJofo6aKkuxbHwUHm",
+      "cu": 635936
+    },
+    {
+      "id": "E14-liquidate-unhealthy",
+      "ok": true,
+      "signature": "3RmcBz2Kvi9MtTDRADabLhC4zJzMWkc4wCrCNKbQYECEL7kSJLXn5Ld2yX388N6UbBw2UfqcZWKwoya5VHoBo4Tf",
+      "cu": 184673,
+      "numbers": {
+        "amountSold": "1609.928438",
+        "proceeds": "652.037206",
+        "incentive": "19.561116",
+        "debtPaid": "353.499144",
+        "returned": "278.976946",
+        "remainingDebt": "0.000000",
+        "reason": "0"
+      }
+    },
+    {
+      "id": "E15-lender-withdraw-half",
+      "ok": true,
+      "signature": "4PdfvZTnrMMTTLsrGN1F6KXQGt87Ytbk7JyTxXhCe9vbCThf8YL1kG6QnZqQyE52sQF7QUeDDouo7pMRpKRaDxsF",
+      "cu": 19116,
+      "numbers": {
+        "amount": "5000.000001",
+        "shares": "5000.000000"
+      }
+    },
+    {
+      "id": "E16-short-params",
+      "ok": true,
+      "signature": "3q6vpJPJzHJy2db4ANKEM74XrGfuZigrSjDZPAXuJco7FCWb7JnyL752xsNmdTayujzNcsBEk2hGMYhTB29v39cN",
+      "cu": 4920
+    },
+    {
+      "id": "E17-list-short-market",
+      "ok": true,
+      "signature": "4BxmvtNxvLuYD6o9xozvd8m7KiBm1feVov5aNJkRC63vD1EMNBcGTuYv92NgZYRPmCoAprZooijjuTNjta188i5D",
+      "cu": 301954
+    },
+    {
+      "id": "E18-short-b1-open",
+      "ok": true,
+      "signature": "4ZA8t2bpKa94ZGFLg6ENg5ZziCt3Z31eBwdocLUR7Unzdh7C6XFosL6iiCKi3UdvRz7vLpYe8iQJcR4PzaQp3fZB",
+      "cu": 102182
+    },
+    {
+      "id": "E18-short-b1-deposit",
+      "ok": true,
+      "signature": "3EkbF5BHzWpxy3USoERLCtobXH4SUV4LLctA2MZSQNBSupCWP8ZUkcc45MHJP4WcNaYz2Z3ceBmnRcShpNcsZvkJ",
+      "cu": 31087
+    },
+    {
+      "id": "E18-short-b1-borrow",
+      "ok": true,
+      "signature": "32VF6Kd8HFvtfsRhXCVvvQox84y5dNvUcbAhGovjcrUAApS4yc7mNrMfwmfxfGuzYWviU8xGKfi45Gg9ZVju6p5v",
+      "cu": 369708,
+      "numbers": {
+        "debtAfter": "20.000000",
+        "borrowLimit": "185.205575"
+      }
+    },
+    {
+      "id": "E19-short-b2-open",
+      "ok": true,
+      "signature": "32dUBX9je9gZFrv2pRqaBzTQTS3HpkHEfiGM15nmR6iNvddSYWgERrBiRcYKLoj1DyiXpswCARp9BwKwGN5B7vfd",
+      "cu": 72182
+    },
+    {
+      "id": "E19-short-b2-deposit",
+      "ok": true,
+      "signature": "35Wv5R4HurtNYe8xtaS64V417Yr6F4fgBseyF7nUXZBgELAAgtct5ufodoEpaSFLrAoyWvDcBY2hLbFheWjmy3Q8",
+      "cu": 19087
+    },
+    {
+      "id": "E19-short-b2-borrow",
+      "ok": true,
+      "signature": "2bQrnfLP91WT4kcx3tMSbEjiZjvJjpeHeagg7p65ynM9S4vH1pd8Rw2kGcexnBXuvhraKBk7yhe7MZuZDarbWg9r",
+      "cu": 367016,
+      "numbers": {
+        "debtAfter": "20.000000",
+        "borrowLimit": "182.382784"
+      }
+    },
+    {
+      "id": "E20-refuse-after-cutoff",
+      "ok": true,
+      "error": "refused with BorrowWindowClosed"
+    },
+    {
+      "id": "E21-maturity-close",
+      "ok": true,
+      "signature": "5yz7fxrFUqm9isJLv16PvoYan2spawqVNkEfZZSEpo1E2d4WSLPQXH9HyZ4dnvDA7YcRUzHhF3S76X99VHEbXUnY",
+      "cu": 471985,
+      "numbers": {
+        "reason": "1",
+        "proceeds": "480.714787",
+        "incentive": "2.403573",
+        "debtPaid": "20.000006",
+        "returned": "458.311208"
+      }
+    },
+    {
+      "id": "E22-refuse-liquidation-after-end",
+      "ok": true,
+      "error": "refused with MarketEnded"
+    },
+    {
+      "id": "E23-resolve-yes (pm-AMM authority)",
+      "ok": true,
+      "signature": "3ZZ6wjFNywSqZGbWaEdtX5kJuxfZHuuyzH4BZC3bzJqcwopAXhmekd1zPQ5nJeUSxtqetFGHKazjAePzxGSGTeTC",
+      "cu": 9076
+    },
+    {
+      "id": "E24-settle-resolved",
+      "ok": true,
+      "signature": "2Gw2t8CDt15T5PqPpegsTpFtp1ib2yAxon6dPr4Fr1S8SQSgbHUXVftP7PwPMLqVofjbGNfJTk1Hv9FyNicRExmf",
+      "cu": 64689,
+      "numbers": {
+        "proceeds": "957.837091",
+        "debtPaid": "20.000007",
+        "returned": "937.837084"
+      }
+    }
+  ]
+}
