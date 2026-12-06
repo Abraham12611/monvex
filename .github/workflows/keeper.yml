@@ -1,0 +1,34 @@
+name: keeper
+
+# Runs the Monvex keeper in 5h50m windows, started every 6 hours, so it is (almost) always on
+# without a server. Needs repository secrets KEEPER_SECRET (JSON array secret key, devnet only)
+# and optionally PMC_RPC_URL. Uses Actions minutes: make the repo public for unlimited minutes.
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: keeper
+  cancel-in-progress: true
+
+jobs:
+  keeper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: install
+        working-directory: apps/keeper
+        run: npm install --no-audit --no-fund --loglevel=error
+      - name: run
+        working-directory: apps/keeper
+        env:
+          KEEPER_SECRET: ${{ secrets.KEEPER_SECRET }}
+          PMC_RPC_URL: ${{ secrets.PMC_RPC_URL }}
+          RUN_FOR_MS: "20700000"
+          POLL_MS: "15000"
+        run: npx tsx keeper.ts
