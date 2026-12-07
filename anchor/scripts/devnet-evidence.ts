@@ -133,8 +133,8 @@ async function main() {
   }
 
   // ---- A: long market, borrow, repay, withdraw
-  const A = await newUser("borrower A", 400);
-  const a = await borrowerFlow("A", A, "sol200", 300, 0.5);
+  const A = await newUser("borrower A", 150);
+  const a = await borrowerFlow("A", A, "sol200", 100, 0.5);
   await step("A-repay-10", () => a.prog.methods.repay(new BN(10_000_000)).accountsPartial({
     payer: A.publicKey, config: configPda, pool: poolPda, vault: vaultPda, listing: a.listing, position: a.position, payerUsdc: ata(USDC, A.publicKey), tokenProgram: TOKEN_PROGRAM_ID,
   }).preInstructions([PRIO]).rpc(), (e) => ({ repaid: fmt(e.Repaid?.amount), debtAfter: fmt(e.Repaid?.debtAfter) }));
@@ -145,9 +145,8 @@ async function main() {
   }).preInstructions([CU, PRIO]).rpc());
 
   // ---- B: fast market, near the limit, then a price shock and a liquidation
-  const fastKey = Object.keys(state.markets).filter((k) => k.startsWith("fast-")).sort().pop()!;
-  const B = await newUser("borrower B", 250);
-  const b = await borrowerFlow("B", B, fastKey, 200, 0.95);
+  const B = await newUser("borrower B", 150);
+  const b = await borrowerFlow("B", B, "btc100", 100, 0.95);
   const liqAcc = {
     liquidator: op.publicKey, config: configPda, pool: poolPda, vault: vaultPda, listing: b.listing, position: b.position, owner: B.publicKey, market: b.market,
     usdcMint: USDC, yesMint: b.l.yesMint, noMint: b.l.noMint, pmVault: b.l.pmVault, custody: b.custody, custodyUsdc: ata(USDC, b.custody), custodyYes: ata(b.l.yesMint, b.custody),
@@ -158,7 +157,7 @@ async function main() {
   const opPm = PmAmmClient.fromProvider(opProvider, PM_AMM, USDC);
   let liquidated = false;
   for (let i = 0; i < 4 && !liquidated; i++) {
-    await step(`B-price-shock-${i + 1}-buy-no`, () => opPm.send.swap(b.market, "usdcToNo", 250_000_000, 1));
+    await step(`B-price-shock-${i + 1}-buy-no`, () => opPm.send.swap(b.market, "usdcToNo", 300_000_000, 1));
     const tx = new Transaction().add(CU, await program.methods.liquidate(new BN(b.yes.toString()), new BN(0)).accountsPartial(liqAcc).instruction());
     tx.feePayer = op.publicKey;
     const sim = await conn.simulateTransaction(tx);

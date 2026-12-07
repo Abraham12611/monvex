@@ -24,9 +24,10 @@ const u = (n: number) => new BN(Math.round(n * 1e6));
 const CU = ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 });
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-// Devnet parameters (disclosed): k = 2.0 over a 30-minute horizon so 3-hour demo markets still lend.
+// Devnet parameters (disclosed): k = 2.0 over a 30-minute horizon so short demo markets still lend;
+// depth cap 25% of L_eff because devnet pools are small (exit value already charges the full sale impact).
 const PARAMS = {
-  maxLtvBps: 6000, liqLtvBps: 8000, kX100: 200, horizonSecs: 1800, jumpBps: 500, maxDepthBps: 500,
+  maxLtvBps: 6000, liqLtvBps: 8000, kX100: 200, horizonSecs: 1800, jumpBps: 500, maxDepthBps: 2500,
   priceMinBps: 100, maxLiqSlippageBps: 5000, liqBonusBps: 300, maturityTipBps: 50, baseAprBps: 200,
   slope1Bps: 800, slope2Bps: 4000, kinkBps: 8000, reserveFactorBps: 1000, maxUtilBps: 9000,
   emaTauSecs: 600, minDebt: u(1), globalDebtCap: u(20_000), supplyCap: u(50_000),
@@ -37,7 +38,7 @@ const MARKETS = [
   { key: "btc100", name: "BTC above $100k on Dec 31?", days: 26, seed: 5500, deposit: 1500 },
   { key: "fedcut", name: "Fed cuts rates in January?", days: 40, seed: 4000, deposit: 1500 },
 ];
-const FAST = { key: "fast", name: "Demo: SOL up in the next 3 hours?", secs: 3 * 3600, seed: 5000, deposit: 800, cutoff: 1800, force: 1200 };
+const FAST = { key: "fast", name: "Demo: SOL up in the next 8 hours?", secs: 8 * 3600, seed: 5000, deposit: 800, cutoff: 7200, force: 3600 };
 
 type State = Record<string, any>;
 const load = (): State => (fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, "utf8")) : {});
