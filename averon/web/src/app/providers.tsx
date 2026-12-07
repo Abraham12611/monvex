@@ -43,8 +43,10 @@ function errText(e: any, logs?: string[] | null): string {
   if (/insufficient funds|0x1\b/.test(all)) return "Not enough test USDC. Click “Get test funds”.";
   if (/SlippageExceeded|slippage|0x1771/i.test(all)) return "Price moved more than your slippage. Try again.";
   if (/MarketEnded|MarketExpired/i.test(all)) return "This pm-AMM market has ended.";
+  if (/exceeded CUs meter/.test(all)) return "Ran out of compute. Try again.";
   if (/Attempt to debit an account but found no record of a prior credit/.test(String(e?.message ?? e) + all)) return "This wallet has no devnet SOL. Click “Get test funds”.";
-  return String(e?.message ?? e).slice(0, 160);
+  const msg = typeof e === "string" ? e : e?.message ?? (e ? JSON.stringify(e) : "failed");
+  return String(msg).slice(0, 160);
 }
 
 function Inner({ children }: { children: React.ReactNode }) {
@@ -81,7 +83,7 @@ function Inner({ children }: { children: React.ReactNode }) {
   const update = (id: number, t: Partial<Toast>) => setToasts((ts) => ts.map((x) => (x.id === id ? { ...x, ...t } : x)));
 
   const send = useCallback(
-    async (label: string, ixs: TransactionInstruction[], cu = 600_000) => {
+    async (label: string, ixs: TransactionInstruction[], cu = 1_400_000) => {
       if (!signer) {
         push({ kind: "err", text: "Use the demo wallet or connect a wallet first." });
         return null;
