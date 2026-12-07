@@ -16,8 +16,8 @@ Update at every checkpoint. Columns: ID, task, status, started, done, evidence (
 
 | Wallet | Pubkey | Funded | Notes |
 |---|---|---|---|
-| averon-operator | (P0.1) | | not the Monvex operator |
-| averon-test | (P0.1) | | excluded from traction stats |
+| averon-operator | `44bax2KwBBHKFiiehjoPrhrKe24vKr3bsvrWg496g1ET` | no | not the Monvex operator |
+| averon-test | `G8gMTkU5ofSuyCQj2bckCyVuZCpng6s75S58AFUJPXRK` | no | excluded from traction stats |
 
 ## 3. Gates
 
@@ -42,7 +42,7 @@ Update at every checkpoint. Columns: ID, task, status, started, done, evidence (
 | S3 | DFlow metadata, fees, Proof verify | [ ] | | | |
 | S4 | Pascal read API | [ ] | | | |
 | S5 | Overlap count (≥ 3 events on ≥ 2 venues?) | [ ] | | | |
-| P0.1 | `.gitignore` + wallets created, pubkeys recorded | [ ] | | | |
+| P0.1 | `.gitignore` + wallets created, pubkeys recorded | [x] | Mon 11:30 | Mon 11:35 | keys in `averon/keys/` (git-ignored) on Codespace + laptop; Codespace default keypair unchanged (Monvex) |
 | P0.2 | Scaffold core + web | [ ] | | | |
 | P0.3 | Vercel project `averon` | [ ] | | | |
 
