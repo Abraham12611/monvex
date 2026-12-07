@@ -52,23 +52,8 @@ Borrow USDC against YES/NO tokens of pm-AMM prediction markets. The same on-chai
    - Revenue from the interest spread and liquidation fees.
    - Next steps: more collateral types (DFlow/Kalshi tokens), a multisig plus timelock, an audit, and one-click leveraged entry ("Boost").
 
-## Demo video script (about 3 minutes)
-| Time | Show | Say |
-|---|---|---|
-| 0:00 | Landing | "You think YES is underpriced, but you need cash today. Normally you sell, and you stop being right." |
-| 0:15 | Markets | "Monvex lends against pm-AMM prediction-market positions on Solana. Here are four markets, each with its borrow limit." |
-| 0:30 | Demo wallet → Get test funds | "A judge can try it in one click: this creates a devnet wallet and funds it." |
-| 0:45 | Market page → Buy YES | "Buy YES straight through the pm-AMM pool." |
-| 1:00 | Borrow panel | "Monvex values my tokens at what selling them into the pool would return, minus a stress buffer from the pm-AMM's own volatility. The chart shows the limit falling as expiry nears." |
-| 1:25 | Borrow → explorer | "One transaction: refresh the pool, value, lend. Here it is on the explorer." |
-| 1:40 | Positions | "Health, liquidation price, and the date time alone would make this liquidatable. Borrowing closes a day before the end; positions are closed six hours before, so no loan ever depends on resolution." |
-| 2:05 | Demo tools → push YES down; Liquidations page | "News hits. The position becomes unhealthy, and anyone can liquidate: Monvex sells into the same pool in one transaction, repays, and returns the rest." |
-| 2:35 | Risk page | "The same integer math runs in Rust, TypeScript and Python, identical on 5,000 vectors. The Monte Carlo shows the residual risk is news jumps, and we publish that." |
-| 2:50 | README "What is real" | "Unaudited, devnet, caps. Built on pm-AMM by PREDICT." |
+## Video scripts
 
-## Technical video script (about 3 minutes)
-1. Architecture: `pm_credit` program, pm-AMM CPI (accrue, swap, claim_winnings), SDK, keeper, web.
-2. Valuation: show `anchor/crates/pmc-risk/src/lib.rs::evaluate` and the vectors tests passing.
-3. Liquidation: show `instructions/keeper.rs::liquidate_handler`. The custody PDA signs `swap`, proceeds are measured as a balance delta, then the waterfall runs.
-4. Lifecycle windows and why loans close before expiry, citing pm-AMM's `swap` revert at `end_ts` and its manual resolution.
-5. Evidence: `evidence/devnet-evidence.json` explorer links; Monte Carlo table.
+Full word-for-word scripts with shot directions:
+- Pitch video: [docs/video-scripts/pitch-video-script.md](video-scripts/pitch-video-script.md) (about 3 min)
+- Technical video: [docs/video-scripts/technical-video-script.md](video-scripts/technical-video-script.md) (about 3.5 min)
