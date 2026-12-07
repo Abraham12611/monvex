@@ -1,0 +1,191 @@
+{
+  "generatedAt": "2026-12-07T03:30:20.487Z",
+  "cluster": "devnet",
+  "programId": "4LFeZaPt9HTiMHTCmbwE9D1K6RmuTP32Bsr4Cx6um44f",
+  "pmAmmProgramId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+  "borrowers": {
+    "A": "3EcnZELJtRa5EHRm6bqBfyGFU8DA8WmiiVgN9NsKPNnC",
+    "B": "GCpJsU8uGvw6D7km3HwMrxDJW6J3yfYPvQacYaZtjrC4"
+  },
+  "steps": [
+    {
+      "id": "A-buy-yes-on-pm-amm",
+      "ok": true,
+      "signature": "5dGCqFsmAQjAKfq7Sg1NbN9Wf6o9qdoYSF7cMhMVScueSshPZyXRX4VjZotXu65J4gFX4BggqVfoU5PUa53WpTZv",
+      "explorer": "https://explorer.solana.com/tx/5dGCqFsmAQjAKfq7Sg1NbN9Wf6o9qdoYSF7cMhMVScueSshPZyXRX4VjZotXu65J4gFX4BggqVfoU5PUa53WpTZv?cluster=devnet",
+      "numbers": {
+        "cu": "643092"
+      }
+    },
+    {
+      "id": "A-open-position",
+      "ok": true,
+      "signature": "2vabtysVfCU4dWd6TGLHuxgXJ2fjeyHoV5hLeyn1cEXihGpbqKvKyHdetFkkafW925qiH2WrLtGQqhnXLULfE1oL",
+      "explorer": "https://explorer.solana.com/tx/2vabtysVfCU4dWd6TGLHuxgXJ2fjeyHoV5hLeyn1cEXihGpbqKvKyHdetFkkafW925qiH2WrLtGQqhnXLULfE1oL?cluster=devnet",
+      "numbers": {
+        "cu": "101455"
+      }
+    },
+    {
+      "id": "A-deposit-collateral",
+      "ok": true,
+      "signature": "3ybaKW5VbYCCmRZhL5bX3RCxR8KoThW7t45cpRfmexTZE3gKyGLTWzzfJvetCvf5dUWKiQ7yKcKzZkAqy4H5uiPn",
+      "explorer": "https://explorer.solana.com/tx/3ybaKW5VbYCCmRZhL5bX3RCxR8KoThW7t45cpRfmexTZE3gKyGLTWzzfJvetCvf5dUWKiQ7yKcKzZkAqy4H5uiPn?cluster=devnet",
+      "numbers": {
+        "cu": "30820",
+        "yesDeposited": "170.767431"
+      }
+    },
+    {
+      "id": "A-borrow-1-usdc-probe",
+      "ok": true,
+      "signature": "rrYaYTpQnv95ioPPRS5KvmwntrRSVUvFme3LMPvQjW3n7sJ5KTJuFzcv6o5yHk76f26CxHV978TZNdSbcX28tvz",
+      "explorer": "https://explorer.solana.com/tx/rrYaYTpQnv95ioPPRS5KvmwntrRSVUvFme3LMPvQjW3n7sJ5KTJuFzcv6o5yHk76f26CxHV978TZNdSbcX28tvz?cluster=devnet",
+      "numbers": {
+        "cu": "477062",
+        "borrowLimit": "35.580921",
+        "liqValue": "47.441228"
+      }
+    },
+    {
+      "id": "A-refuse-over-limit",
+      "ok": true,
+      "error": "refused in simulation with ExceedsBorrowLimit"
+    },
+    {
+      "id": "A-borrow-50pct-of-limit",
+      "ok": true,
+      "signature": "6775p2KyoGiWgwideAjqRpnp9a1jGL3ZQT2oyxQqNdynpTf2iTuw76YxUEftYvcoWHmtDghsie8XTMzB5nwEdjpJ",
+      "explorer": "https://explorer.solana.com/tx/6775p2KyoGiWgwideAjqRpnp9a1jGL3ZQT2oyxQqNdynpTf2iTuw76YxUEftYvcoWHmtDghsie8XTMzB5nwEdjpJ?cluster=devnet",
+      "numbers": {
+        "cu": "477290",
+        "amount": "16.790460",
+        "debtAfter": "17.790461",
+        "borrowLimit": "36.879759"
+      }
+    },
+    {
+      "id": "A-repay-10",
+      "ok": true,
+      "signature": "A7RXUaHaaboWVXAfqUdg3AvEzk8u7oT1caktVA7zEPyxCxJXmcxK4QE5y8yaAL81oxWMKuXvAhHgi5oKy7XoGYT",
+      "explorer": "https://explorer.solana.com/tx/A7RXUaHaaboWVXAfqUdg3AvEzk8u7oT1caktVA7zEPyxCxJXmcxK4QE5y8yaAL81oxWMKuXvAhHgi5oKy7XoGYT?cluster=devnet",
+      "numbers": {
+        "cu": "31359",
+        "repaid": "10.000000",
+        "debtAfter": "7.790462"
+      }
+    },
+    {
+      "id": "A-withdraw-1-yes",
+      "ok": true,
+      "signature": "PniHfH5TUmcSVJzz3whWsPgUFFYFoCEfsyMPdLsWybaAjS1hQiNqKSzxZu2VoXwxCkLSKHvLBsamwDdeMgWsX6m",
+      "explorer": "https://explorer.solana.com/tx/PniHfH5TUmcSVJzz3whWsPgUFFYFoCEfsyMPdLsWybaAjS1hQiNqKSzxZu2VoXwxCkLSKHvLBsamwDdeMgWsX6m?cluster=devnet",
+      "numbers": {
+        "cu": "479953"
+      }
+    },
+    {
+      "id": "B-buy-yes-on-pm-amm",
+      "ok": true,
+      "signature": "2Xt2zFCdjmDCG6Hb4XDFpn5cXh2qezS5ngvqRbSyw7uTaPX8pBjkCif9Rf7YCvWMq14DzyXDvKmYay4DBy8BZG9Z",
+      "explorer": "https://explorer.solana.com/tx/2Xt2zFCdjmDCG6Hb4XDFpn5cXh2qezS5ngvqRbSyw7uTaPX8pBjkCif9Rf7YCvWMq14DzyXDvKmYay4DBy8BZG9Z?cluster=devnet",
+      "numbers": {
+        "cu": "640029"
+      }
+    },
+    {
+      "id": "B-open-position",
+      "ok": true,
+      "signature": "5JmyU7tF7RsEejvqpmBwA7dECcoa2GiwdMngDPvy3GXaxCgQLhbFnJrpmNEoP6ut79vrMsDYrygmcdWSKeCqdGvq",
+      "explorer": "https://explorer.solana.com/tx/5JmyU7tF7RsEejvqpmBwA7dECcoa2GiwdMngDPvy3GXaxCgQLhbFnJrpmNEoP6ut79vrMsDYrygmcdWSKeCqdGvq?cluster=devnet",
+      "numbers": {
+        "cu": "96955"
+      }
+    },
+    {
+      "id": "B-deposit-collateral",
+      "ok": true,
+      "signature": "bVPKiiCBc5RtXuYdx28bfkhdT1N2pHwb7i4o7x2EbhsyLNyk8aY6P4ybi81xw3nQAQa86Q52VNPsnLuXiPvv9ZK",
+      "explorer": "https://explorer.solana.com/tx/bVPKiiCBc5RtXuYdx28bfkhdT1N2pHwb7i4o7x2EbhsyLNyk8aY6P4ybi81xw3nQAQa86Q52VNPsnLuXiPvv9ZK?cluster=devnet",
+      "numbers": {
+        "cu": "29320",
+        "yesDeposited": "174.782583"
+      }
+    },
+    {
+      "id": "B-borrow-1-usdc-probe",
+      "ok": true,
+      "signature": "Mmeo22QMwtQgNAEDqGX4q8kY39BUzRKUv9mLiydWsk1eyo3rpbr5mZnEnKhvT8ywe7q6TNZf1qRc8kN4NJLWJCF",
+      "explorer": "https://explorer.solana.com/tx/Mmeo22QMwtQgNAEDqGX4q8kY39BUzRKUv9mLiydWsk1eyo3rpbr5mZnEnKhvT8ywe7q6TNZf1qRc8kN4NJLWJCF?cluster=devnet",
+      "numbers": {
+        "cu": "463099",
+        "borrowLimit": "49.384880",
+        "liqValue": "65.846507"
+      }
+    },
+    {
+      "id": "B-refuse-over-limit",
+      "ok": true,
+      "error": "refused in simulation with ExceedsBorrowLimit"
+    },
+    {
+      "id": "B-borrow-95pct-of-limit",
+      "ok": true,
+      "signature": "5T7UvBArkvzYSSs69dSiQ6h4BTa332xwPw6F8yorGHBHgCEfTCjidC6uS3WHTzWcja5hJvHaoK31v1FaQvw5gYHv",
+      "explorer": "https://explorer.solana.com/tx/5T7UvBArkvzYSSs69dSiQ6h4BTa332xwPw6F8yorGHBHgCEfTCjidC6uS3WHTzWcja5hJvHaoK31v1FaQvw5gYHv?cluster=devnet",
+      "numbers": {
+        "cu": "463537",
+        "amount": "45.915636",
+        "debtAfter": "46.915637",
+        "borrowLimit": "49.436512"
+      }
+    },
+    {
+      "id": "B-refuse-healthy-liquidation",
+      "ok": true,
+      "error": "refused in simulation with PositionHealthy"
+    },
+    {
+      "id": "B-price-shock-1-buy-no",
+      "ok": true,
+      "signature": "4ab49q7fkeXtq2VAoscUxNAwDEfsh4dxvViudQQqwin9ETMZM1tvzcyQYhvufmdy6V6PPx4TjGVJycZuzAWw5tTV",
+      "explorer": "https://explorer.solana.com/tx/4ab49q7fkeXtq2VAoscUxNAwDEfsh4dxvViudQQqwin9ETMZM1tvzcyQYhvufmdy6V6PPx4TjGVJycZuzAWw5tTV?cluster=devnet",
+      "numbers": {
+        "cu": "635069"
+      }
+    },
+    {
+      "id": "B-price-shock-2-buy-no",
+      "ok": true,
+      "signature": "5bANACJacV1throCc7aRgFg9SBJcmJBvGQfXo1ACL2iJrkNxmhLSQU1Zob4HzSvNVTPiJYBZTT1BpZe5yCmhqEuo",
+      "explorer": "https://explorer.solana.com/tx/5bANACJacV1throCc7aRgFg9SBJcmJBvGQfXo1ACL2iJrkNxmhLSQU1Zob4HzSvNVTPiJYBZTT1BpZe5yCmhqEuo?cluster=devnet",
+      "numbers": {
+        "cu": "579551"
+      }
+    },
+    {
+      "id": "B-price-shock-3-buy-no",
+      "ok": true,
+      "signature": "325kBRZSQe7npb6hsnwiTdnRK6gE5GhhfbNs69i1H1NFDZ7ehT6rCKEeEecQf88ARTa87wiJgoy98gMRS39oFWyr",
+      "explorer": "https://explorer.solana.com/tx/325kBRZSQe7npb6hsnwiTdnRK6gE5GhhfbNs69i1H1NFDZ7ehT6rCKEeEecQf88ARTa87wiJgoy98gMRS39oFWyr?cluster=devnet",
+      "numbers": {
+        "cu": "609754"
+      }
+    },
+    {
+      "id": "B-liquidate-via-pm-amm",
+      "ok": true,
+      "signature": "5FU4SWE2BbsXoDzURnCe6oY8cRwJPdYW7NMR9JxDeSEoTPAgCo4aYEHtUBo2FhKmAba7ikVmAKKyaVe1Tqa1dwj",
+      "explorer": "https://explorer.solana.com/tx/5FU4SWE2BbsXoDzURnCe6oY8cRwJPdYW7NMR9JxDeSEoTPAgCo4aYEHtUBo2FhKmAba7ikVmAKKyaVe1Tqa1dwj?cluster=devnet",
+      "numbers": {
+        "cu": "638487",
+        "sold": "174.782583",
+        "proceeds": "61.405650",
+        "bonus": "1.842169",
+        "debtPaid": "46.915638",
+        "returned": "12.647843",
+        "remainingDebt": "0.000000"
+      }
+    }
+  ]
+}
