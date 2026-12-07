@@ -24,3 +24,6 @@ Thumbs.db
 evidence/tmp/
 risk-sim/__pycache__/
 *.log
+
+# Averon wallets (never commit)
+averon/keys/
