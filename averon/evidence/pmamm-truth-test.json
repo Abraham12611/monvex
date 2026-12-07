@@ -1,0 +1,35 @@
+{
+ "at": "2026-12-07T18:17:15.359Z",
+ "results": [
+  {
+   "market": "AI bubble burst by...? · December 31, 2026",
+   "side": "yes",
+   "usd": 10,
+   "quoted": 23.021478,
+   "received": 23.02148,
+   "diffPct": 0,
+   "priceBefore": 0.41,
+   "sig": "JzvLB98X4UpVnsBPUcM8rvAVTjNxi6GKbfiHhZ3eJwmJ69Fdh7u655gtAvV4bciaEmHieJmEDKS8abqfQYtVC4S"
+  },
+  {
+   "market": "Highest grossing movie in 2026? · Avengers: Doomsday",
+   "side": "no",
+   "usd": 25,
+   "quoted": 31.162279,
+   "received": 31.162286,
+   "diffPct": 0,
+   "priceBefore": 0.76,
+   "sig": "xPk4F6p2H1znNJB7WprKRQJz4cUwUiPvmP6HkA1EeAifadpMzYKm537ANE4RTqZENvC8PstaA1ndRjJWNoEU5JJ"
+  },
+  {
+   "market": "Will Anthropic’s valuation hit __ by December 31? · ↑$1.75T",
+   "side": "yes",
+   "usd": 40,
+   "quoted": 64.178757,
+   "received": 64.178749,
+   "diffPct": 0,
+   "priceBefore": 0.57,
+   "sig": "4qYLR6YuqL4kESMCSzvd9LnoHRx2xW4J4BjyJvVPEQ9JHDbydypQfbUtVkHcx8voTuyc2jVX2nwDkXjsFyAL7S8v"
+  }
+ ]
+}

@@ -7,6 +7,156 @@
  },
  "markets": [
   {
+   "id": "857398c4502b",
+   "conditionId": "0x857398c4502bc725fef7efb3cd503a30d3e18e486ab8173fdf505a76cf83b168",
+   "category": "tech",
+   "event": "AI bubble burst by...?",
+   "market": "December 31, 2026",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/ai-industry-downturn-by-fFNK9rGi-70Y.jpg",
+   "closeTime": 1798779540,
+   "rules": "This market will resolve to \"Yes\" if the AI industry experiences an industry downturn by the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor the purposes of this market, the AI industry will be considered to have experienced an industry downturn once at least three of the following events have occurred within 90 days of this market's specified timeframe:\n- NVIDIA Corporation (NVDA) closing stock price is down 50% from its all-time high.\n- iShares PHLX Semiconductor ETF (SOXX) closing stock price is down 40% from its all-time high.\n- OpenAI, Inc. or Anthropic PBC declares bankruptcy.\n- OpenAI, Inc. is acquired.\n- H100 rental price falls to $1.00 or lower for five consecutive days, as shown on the SiliconData Silicon Index at:\nhttps://www.silicondata.com/products/silicon-index.\n- Major AI Hardware Supplier Collapse: Taiwan Semiconductor Manufacturing Company Limited (TSM), ASML Holding N.V. (ASML), Broadcom Inc. (AVGO), Arista Networks, Inc. (ANET), or Super Micro Computer, Inc. (SMCI), closing stock price is down 50% from its all-time high.\n\nThis market may resolve immediately once three conditions have been met within 90 days of the specified timeframe.\n\nThis market will not resolve to \"Yes\" until three conditions have been met, regardless of reporting of an industry downturn or similar claims.\n\nThe primary resolution source will be official information from the respective companies and listing exchanges; however, a consensus of credible reporting will also be used.",
+   "jupiter": {
+    "eventId": "POLY-85299",
+    "marketId": "POLY-691340",
+    "url": "https://jup.ag/prediction/POLY-85299"
+   },
+   "pascal": {
+    "symbol": "AI_BUBBLE_BURST_BY.26DEC31",
+    "takerFeeRate": 0.02,
+    "rulesUrl": "https://pascal-prod-market-metadata-355653384618.s3.ap-northeast-1.amazonaws.com/events/AI_BUBBLE_BURST_BY/AI_BUBBLE_BURST_BY.26DEC31.md",
+    "url": "https://app.pascal.trade/trade/AI_BUBBLE_BURST_BY?marketSymbol=AI_BUBBLE_BURST_BY.26DEC31"
+   },
+   "polymarket": {
+    "slug": "ai-industry-downturn-by-december-31-2026-857",
+    "url": "https://polymarket.com/event/ai-bubble-burst-by",
+    "feesEnabled": true,
+    "feeRate": 0.05,
+    "feeExponent": 1,
+    "feeType": "tech_fees"
+   },
+   "mirror": {
+    "conditionId": "0x857398c4502bc725fef7efb3cd503a30d3e18e486ab8173fdf505a76cf83b168",
+    "catalogId": "857398c4502b",
+    "market": "AKyTJ7LysojZ4ghhEvzm3VZoDPoQcPvJXTSq9N9WMURu",
+    "yesMint": "6HUsWUnoE3zd7HNpJrbrsAWzpepNaeLeu3J6WTkeEMpq",
+    "noMint": "HeUR74xqEgEZ2bNrbZJdEVaXitmMaacAUfkWY6UjTTUv",
+    "authority": "44bax2KwBBHKFiiehjoPrhrKe24vKr3bsvrWg496g1ET",
+    "createdTs": 1796667322,
+    "seedUsdc": 150,
+    "initialPriceBps": 4100,
+    "createSig": "41xX6s6md5oVgiHCXFJgdpeR8zkdQ6Rxmovz6q99K1kyAuZft3dNovTS9oj2x2Casdry9r5fh54VCWjNh9qkwjzT",
+    "name": "AI bubble burst by...? · December 31, 2026"
+   },
+   "snapshot": {
+    "at": "2026-12-07T16:09:44.660Z",
+    "jupBuyYes": 0.354,
+    "jupBuyNo": 0.672,
+    "pasBestAsk": 0.353,
+    "pasBestBid": 0.325,
+    "volume": 3959236
+   }
+  },
+  {
+   "id": "e4f4b614a6c2",
+   "conditionId": "0xe4f4b614a6c2b4ecd8eb700d19c0e6533d3fbd1bc28193b2255394ef74006e6f",
+   "category": "culture",
+   "event": "Highest grossing movie in 2026?",
+   "market": "Avengers: Doomsday",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/highest-grossing-movie-in-2025-23YRHKqq6Ete.jpg",
+   "closeTime": 1799384340,
+   "rules": "This market will resolve according to the title of the film with the highest 2026 gross according to the \"Gross\" column on https://www.boxofficemojo.com/year/2026/?grossesOption=calendarGrosses once data for December 31 is made available. \n\nNote: This market is about the movie's domestic calendar gross in 2026 - dates outside of 2026 will not count toward this movie's gross.\n\nIn the event of an exact tie the film that comes first alphabetically will be considered the winner.\n\nIf there is no final data available by January 7, 2027, 11:59 PM ET, another credible resolution source will be chosen.",
+   "jupiter": {
+    "eventId": "POLY-79831",
+    "marketId": "POLY-678416",
+    "url": "https://jup.ag/prediction/POLY-79831"
+   },
+   "pascal": {
+    "symbol": "TOPMOVIE_2026.AVENGERS_DOOMSDAY",
+    "takerFeeRate": 0.02,
+    "rulesUrl": "https://pascal-prod-market-metadata-355653384618.s3.ap-northeast-1.amazonaws.com/events/TOPMOVIE_2026/TOPMOVIE_2026.AVENGERS_DOOMSDAY.md",
+    "url": "https://app.pascal.trade/trade/TOPMOVIE_2026?marketSymbol=TOPMOVIE_2026.AVENGERS_DOOMSDAY"
+   },
+   "polymarket": {
+    "slug": "will-avengers-doomsday-be-the-top-grossing-movie-of-2026",
+    "url": "https://polymarket.com/event/highest-grossing-movie-in-2026",
+    "feesEnabled": true,
+    "feeRate": 0.01,
+    "feeExponent": 1,
+    "feeType": "culture_fees"
+   },
+   "mirror": {
+    "conditionId": "0xe4f4b614a6c2b4ecd8eb700d19c0e6533d3fbd1bc28193b2255394ef74006e6f",
+    "catalogId": "e4f4b614a6c2",
+    "market": "Ay9vaGT3qGZyosR2SSxgUdVECjGbrUEaADWQ8gXgVfXL",
+    "yesMint": "CzuNKePb3n2B97wX7JpVf63G9k2BVJWGZeg4o8aBU9Kd",
+    "noMint": "GSFbpkcGTg3ySDAcKXBhMEZghAUqwK8cAWFeREstB6H7",
+    "authority": "44bax2KwBBHKFiiehjoPrhrKe24vKr3bsvrWg496g1ET",
+    "createdTs": 1796667322,
+    "seedUsdc": 150,
+    "initialPriceBps": 2400,
+    "createSig": "4rAZhsRmoJyZDACXsPxTgvGVhXs9WaEKb5LrjpNEXGfPJvsuzAUPp5RqggqBwPjxD6eNPkFs2QjvfqjP9NJNJm9q",
+    "name": "Highest grossing movie in 2026? · Avengers: Doomsday"
+   },
+   "snapshot": {
+    "at": "2026-12-07T16:09:44.660Z",
+    "jupBuyYes": 0.219,
+    "jupBuyNo": 0.788,
+    "pasBestAsk": 0.221,
+    "pasBestBid": 0.212,
+    "volume": 2963450
+   }
+  },
+  {
+   "id": "c68fea7daba8",
+   "conditionId": "0xc68fea7daba83292fdd7bb704f26d38c4f678cbc2ff69c4175d47c55e74b4321",
+   "category": "tech",
+   "event": "Will Anthropic’s valuation hit __ by December 31?",
+   "market": "↑$1.75T",
+   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/anthropic-ipo-closing-market-cap-jdfele1g0krx.png",
+   "closeTime": 1799125140,
+   "rules": "This market will resolve to \"Yes\" if Anthropic's private market valuation, as measured by the NPM Price reported by Nasdaq Private Market, LLC (NPM) for any date between market creation and December 31, 2026, reaches or exceeds the listed amount. Otherwise, this market will resolve to \"No\".\n\nNPM Prices are published for trading days only and are updated once daily at 1:00 PM ET on the following calendar day.\n\nIf NPM has not published relevant data for all business dates in the specified period by 1:00 PM ET on January 1, 2027, this market may remain open until 11:59 PM ET on January 4, 2027. If no further data is released by that time, the market will resolve according to the data available.\n\nIf NPM ceases publishing relevant data prior to the end of the specified period, this market will resolve based on the NPM data published for the period prior to the cessation of coverage, as well as any applicable public market capitalization data following an IPO or direct listing.\n\nIf the company completes an IPO or direct listing before the end of the specified period, this market will consider, in addition to the relevant NPM valuations published between market creation and the IPO or direct listing date, the valuation implied by the official IPO or direct listing price, and the company's public market capitalization between the IPO or direct listing date and the end of the specified period.\n\nPublic market capitalization will be determined using the highest/lowest official regular-hours trading price published for the company's primary listed common equity on its primary exchange ",
+   "jupiter": {
+    "eventId": "POLY-500753",
+    "marketId": "POLY-2299955",
+    "url": "https://jup.ag/prediction/POLY-500753"
+   },
+   "pascal": {
+    "symbol": "ANTH_VAL_26DEC31.GTE_1P75T",
+    "takerFeeRate": 0.02,
+    "rulesUrl": "https://pascal-prod-market-metadata-355653384618.s3.ap-northeast-1.amazonaws.com/events/ANTH_VAL_26DEC31/ANTH_VAL_26DEC31.GTE_1P75T.md",
+    "url": "https://app.pascal.trade/trade/ANTH_VAL_26DEC31?marketSymbol=ANTH_VAL_26DEC31.GTE_1P75T"
+   },
+   "polymarket": {
+    "slug": "will-anthropics-valuation-hit-high-1pt75t-by-december-31-328",
+    "url": "https://polymarket.com/event/will-anthropics-valuation-hit-by-december-31",
+    "feesEnabled": true,
+    "feeRate": 0.05,
+    "feeExponent": 1,
+    "feeType": "finance_prices_fees"
+   },
+   "mirror": {
+    "conditionId": "0xc68fea7daba83292fdd7bb704f26d38c4f678cbc2ff69c4175d47c55e74b4321",
+    "catalogId": "c68fea7daba8",
+    "market": "EFWQv5gDNQLT2w1QcbqxMNnLkP2W2SviCbs6YoD5LszM",
+    "yesMint": "YYNJr5hH2TUDd3MDMfqE8AN8zLz3F3uFCA5j8tY4cdb",
+    "noMint": "Azqzof12joHiHSv3DiwtF4uyMZv38CrH1EDNjJTVETKF",
+    "authority": "44bax2KwBBHKFiiehjoPrhrKe24vKr3bsvrWg496g1ET",
+    "createdTs": 1796667322,
+    "seedUsdc": 150,
+    "initialPriceBps": 5700,
+    "createSig": "3QVwbkazo6h9rHGiPLDxzCVvNk26ncK5FfapFJPLULZYjYEP1e2Rxtff6MJpd46zhktccZQVDT5YEAvFiPvwdn3W",
+    "name": "Will Anthropic’s valuation hit __ by December 31? · ↑$1.75T"
+   },
+   "snapshot": {
+    "at": "2026-12-07T16:09:44.660Z",
+    "jupBuyYes": 0.56,
+    "jupBuyNo": 0.47,
+    "pasBestAsk": 0.602,
+    "pasBestBid": 0.539,
+    "volume": 2058899
+   }
+  },
+  {
    "id": "5db999fad322",
    "conditionId": "0x5db999fad322cea2914535aae5517060c3f80ad6d8c0231cde2124a434d16846",
    "category": "politics",
@@ -539,44 +689,6 @@
    }
   },
   {
-   "id": "857398c4502b",
-   "conditionId": "0x857398c4502bc725fef7efb3cd503a30d3e18e486ab8173fdf505a76cf83b168",
-   "category": "tech",
-   "event": "AI bubble burst by...?",
-   "market": "December 31, 2026",
-   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/ai-industry-downturn-by-fFNK9rGi-70Y.jpg",
-   "closeTime": 1798779540,
-   "rules": "This market will resolve to \"Yes\" if the AI industry experiences an industry downturn by the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor the purposes of this market, the AI industry will be considered to have experienced an industry downturn once at least three of the following events have occurred within 90 days of this market's specified timeframe:\n- NVIDIA Corporation (NVDA) closing stock price is down 50% from its all-time high.\n- iShares PHLX Semiconductor ETF (SOXX) closing stock price is down 40% from its all-time high.\n- OpenAI, Inc. or Anthropic PBC declares bankruptcy.\n- OpenAI, Inc. is acquired.\n- H100 rental price falls to $1.00 or lower for five consecutive days, as shown on the SiliconData Silicon Index at:\nhttps://www.silicondata.com/products/silicon-index.\n- Major AI Hardware Supplier Collapse: Taiwan Semiconductor Manufacturing Company Limited (TSM), ASML Holding N.V. (ASML), Broadcom Inc. (AVGO), Arista Networks, Inc. (ANET), or Super Micro Computer, Inc. (SMCI), closing stock price is down 50% from its all-time high.\n\nThis market may resolve immediately once three conditions have been met within 90 days of the specified timeframe.\n\nThis market will not resolve to \"Yes\" until three conditions have been met, regardless of reporting of an industry downturn or similar claims.\n\nThe primary resolution source will be official information from the respective companies and listing exchanges; however, a consensus of credible reporting will also be used.",
-   "jupiter": {
-    "eventId": "POLY-85299",
-    "marketId": "POLY-691340",
-    "url": "https://jup.ag/prediction/POLY-85299"
-   },
-   "pascal": {
-    "symbol": "AI_BUBBLE_BURST_BY.26DEC31",
-    "takerFeeRate": 0.02,
-    "rulesUrl": "https://pascal-prod-market-metadata-355653384618.s3.ap-northeast-1.amazonaws.com/events/AI_BUBBLE_BURST_BY/AI_BUBBLE_BURST_BY.26DEC31.md",
-    "url": "https://app.pascal.trade/trade/AI_BUBBLE_BURST_BY?marketSymbol=AI_BUBBLE_BURST_BY.26DEC31"
-   },
-   "polymarket": {
-    "slug": "ai-industry-downturn-by-december-31-2026-857",
-    "url": "https://polymarket.com/event/ai-bubble-burst-by",
-    "feesEnabled": true,
-    "feeRate": 0.05,
-    "feeExponent": 1,
-    "feeType": "tech_fees"
-   },
-   "mirror": null,
-   "snapshot": {
-    "at": "2026-12-07T16:09:44.660Z",
-    "jupBuyYes": 0.354,
-    "jupBuyNo": 0.672,
-    "pasBestAsk": 0.353,
-    "pasBestBid": 0.325,
-    "volume": 3959236
-   }
-  },
-  {
    "id": "5c19f205507c",
    "conditionId": "0x5c19f205507ce03ff5f3be08a8090a5969ea6870cc07b902a4ca2e61dfe48fdd",
    "category": "politics",
@@ -840,44 +952,6 @@
     "pasBestAsk": 0.06,
     "pasBestBid": 0.05,
     "volume": 3055032
-   }
-  },
-  {
-   "id": "e4f4b614a6c2",
-   "conditionId": "0xe4f4b614a6c2b4ecd8eb700d19c0e6533d3fbd1bc28193b2255394ef74006e6f",
-   "category": "culture",
-   "event": "Highest grossing movie in 2026?",
-   "market": "Avengers: Doomsday",
-   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/highest-grossing-movie-in-2025-23YRHKqq6Ete.jpg",
-   "closeTime": 1799384340,
-   "rules": "This market will resolve according to the title of the film with the highest 2026 gross according to the \"Gross\" column on https://www.boxofficemojo.com/year/2026/?grossesOption=calendarGrosses once data for December 31 is made available. \n\nNote: This market is about the movie's domestic calendar gross in 2026 - dates outside of 2026 will not count toward this movie's gross.\n\nIn the event of an exact tie the film that comes first alphabetically will be considered the winner.\n\nIf there is no final data available by January 7, 2027, 11:59 PM ET, another credible resolution source will be chosen.",
-   "jupiter": {
-    "eventId": "POLY-79831",
-    "marketId": "POLY-678416",
-    "url": "https://jup.ag/prediction/POLY-79831"
-   },
-   "pascal": {
-    "symbol": "TOPMOVIE_2026.AVENGERS_DOOMSDAY",
-    "takerFeeRate": 0.02,
-    "rulesUrl": "https://pascal-prod-market-metadata-355653384618.s3.ap-northeast-1.amazonaws.com/events/TOPMOVIE_2026/TOPMOVIE_2026.AVENGERS_DOOMSDAY.md",
-    "url": "https://app.pascal.trade/trade/TOPMOVIE_2026?marketSymbol=TOPMOVIE_2026.AVENGERS_DOOMSDAY"
-   },
-   "polymarket": {
-    "slug": "will-avengers-doomsday-be-the-top-grossing-movie-of-2026",
-    "url": "https://polymarket.com/event/highest-grossing-movie-in-2026",
-    "feesEnabled": true,
-    "feeRate": 0.01,
-    "feeExponent": 1,
-    "feeType": "culture_fees"
-   },
-   "mirror": null,
-   "snapshot": {
-    "at": "2026-12-07T16:09:44.660Z",
-    "jupBuyYes": 0.219,
-    "jupBuyNo": 0.788,
-    "pasBestAsk": 0.221,
-    "pasBestBid": 0.212,
-    "volume": 2963450
    }
   },
   {
@@ -1372,44 +1446,6 @@
     "pasBestAsk": 0.056,
     "pasBestBid": 0.051,
     "volume": 2103776
-   }
-  },
-  {
-   "id": "c68fea7daba8",
-   "conditionId": "0xc68fea7daba83292fdd7bb704f26d38c4f678cbc2ff69c4175d47c55e74b4321",
-   "category": "tech",
-   "event": "Will Anthropic’s valuation hit __ by December 31?",
-   "market": "↑$1.75T",
-   "image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/anthropic-ipo-closing-market-cap-jdfele1g0krx.png",
-   "closeTime": 1799125140,
-   "rules": "This market will resolve to \"Yes\" if Anthropic's private market valuation, as measured by the NPM Price reported by Nasdaq Private Market, LLC (NPM) for any date between market creation and December 31, 2026, reaches or exceeds the listed amount. Otherwise, this market will resolve to \"No\".\n\nNPM Prices are published for trading days only and are updated once daily at 1:00 PM ET on the following calendar day.\n\nIf NPM has not published relevant data for all business dates in the specified period by 1:00 PM ET on January 1, 2027, this market may remain open until 11:59 PM ET on January 4, 2027. If no further data is released by that time, the market will resolve according to the data available.\n\nIf NPM ceases publishing relevant data prior to the end of the specified period, this market will resolve based on the NPM data published for the period prior to the cessation of coverage, as well as any applicable public market capitalization data following an IPO or direct listing.\n\nIf the company completes an IPO or direct listing before the end of the specified period, this market will consider, in addition to the relevant NPM valuations published between market creation and the IPO or direct listing date, the valuation implied by the official IPO or direct listing price, and the company's public market capitalization between the IPO or direct listing date and the end of the specified period.\n\nPublic market capitalization will be determined using the highest/lowest official regular-hours trading price published for the company's primary listed common equity on its primary exchange ",
-   "jupiter": {
-    "eventId": "POLY-500753",
-    "marketId": "POLY-2299955",
-    "url": "https://jup.ag/prediction/POLY-500753"
-   },
-   "pascal": {
-    "symbol": "ANTH_VAL_26DEC31.GTE_1P75T",
-    "takerFeeRate": 0.02,
-    "rulesUrl": "https://pascal-prod-market-metadata-355653384618.s3.ap-northeast-1.amazonaws.com/events/ANTH_VAL_26DEC31/ANTH_VAL_26DEC31.GTE_1P75T.md",
-    "url": "https://app.pascal.trade/trade/ANTH_VAL_26DEC31?marketSymbol=ANTH_VAL_26DEC31.GTE_1P75T"
-   },
-   "polymarket": {
-    "slug": "will-anthropics-valuation-hit-high-1pt75t-by-december-31-328",
-    "url": "https://polymarket.com/event/will-anthropics-valuation-hit-by-december-31",
-    "feesEnabled": true,
-    "feeRate": 0.05,
-    "feeExponent": 1,
-    "feeType": "finance_prices_fees"
-   },
-   "mirror": null,
-   "snapshot": {
-    "at": "2026-12-07T16:09:44.660Z",
-    "jupBuyYes": 0.56,
-    "jupBuyNo": 0.47,
-    "pasBestAsk": 0.602,
-    "pasBestBid": 0.539,
-    "volume": 2058899
    }
   },
   {
