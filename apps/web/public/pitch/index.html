@@ -58,7 +58,7 @@
   .slide.s-title { background: var(--ink) url("/art/hero.jpg") right center / auto 100% no-repeat; }
   .s-title::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--ink) 34%, rgba(7, 10, 18, 0.55) 58%, rgba(7, 10, 18, 0) 78%); }
   .s-title::after { content: ""; position: absolute; width: 1100px; height: 1100px; left: -420px; bottom: -760px; z-index: -1; background: radial-gradient(closest-side, rgba(43, 89, 255, 0.45), transparent); }
-  .s-title h1 { font-size: 124px; max-width: 1080px; }
+  .s-title h1 { font-size: 112px; max-width: 880px; }
 
   /* 2 problem */
   .quote { font-family: var(--display); font-size: 56px; letter-spacing: -0.035em; line-height: 1.08; font-weight: 600; }
@@ -100,8 +100,8 @@
 
   /* 7 lifecycle */
   .tl { position: relative; margin-top: 72px; height: 260px; }
-  .tl .bar { position: absolute; left: 0; right: 0; top: 40px; height: 14px; border-radius: 99px; background: linear-gradient(90deg, var(--accent) 0 58%, var(--watch) 58% 82%, var(--bad) 82% 100%); }
-  .tl .pt { position: absolute; top: 24px; transform: translateX(-50%); text-align: center; width: 280px; }
+  .tl .bar { position: absolute; left: 0; right: 0; top: 40px; height: 14px; border-radius: 99px; background: linear-gradient(90deg, var(--accent) 0 48%, var(--watch) 48% 70%, var(--bad) 70% 91%, var(--ink) 91% 100%); }
+  .tl .pt { position: absolute; top: 24px; transform: translateX(-50%); text-align: center; width: 260px; }
   .tl .pt i { display: block; width: 46px; height: 46px; border-radius: 50%; background: #fff; border: 8px solid currentColor; margin: 0 auto 22px; }
   .tl .pt b { display: block; font-family: var(--display); font-size: 34px; letter-spacing: -0.03em; color: var(--text); }
   .tl .pt span { display: block; font-size: 22px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
@@ -343,9 +343,9 @@ limit    = 60% · stressed</div>
   <div class="tl">
     <div class="bar"></div>
     <div class="pt" style="left:9%;color:var(--accent)"><i></i><b>Borrow</b><span>open, deposit, borrow, repay</span></div>
-    <div class="pt" style="left:58%;color:var(--watch)"><i></i><b>Borrow cutoff</b><span>1 day before the end<br />no new debt</span></div>
-    <div class="pt" style="left:82%;color:var(--bad)"><i></i><b>Forced close</b><span>6 hours before the end<br />no penalty · 0.5% tip</span></div>
-    <div class="pt" style="left:92%;color:var(--ink)"><i></i><b>Market ends</b><span>no loans open</span></div>
+    <div class="pt" style="left:48%;color:var(--watch)"><i></i><b>Borrow cutoff</b><span>1 day before the end<br />no new debt</span></div>
+    <div class="pt" style="left:70%;color:var(--bad)"><i></i><b>Forced close</b><span>6 hours before the end<br />no penalty · 0.5% tip</span></div>
+    <div class="pt" style="left:91%;color:var(--ink)"><i></i><b>Market ends</b><span>no loans open</span></div>
   </div>
 </section>
 
