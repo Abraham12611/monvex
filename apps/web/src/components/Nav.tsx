@@ -24,7 +24,7 @@ export function Nav() {
   return (
     <header className="nav">
       <Link href="/" className="brand">
-        <span className="logo">â—†</span> {BRAND.name}
+        <span className="logo">◆</span> {BRAND.name}
       </Link>
       <nav>
         {LINKS.map(([href, label]) => (
@@ -78,13 +78,13 @@ function WalletChip() {
   return (
     <div className="chip" title={signer?.publicKey.toBase58()}>
       <span className="muted">{mode === "burner" ? "Demo wallet" : "Wallet"}</span> {signer ? short(signer.publicKey.toBase58()) : ""}
-      <span className="sep">Â·</span> {usdc(bal.data?.usdc ?? 0n)} USDC <span className="sep">Â·</span> {(bal.data?.sol ?? 0).toFixed(3)} SOL
+      <span className="sep">·</span> {usdc(bal.data?.usdc ?? 0n)} USDC <span className="sep">·</span> {(bal.data?.sol ?? 0).toFixed(3)} SOL
       <button className="btn tiny" disabled={busy} onClick={fund}>
-        {busy ? "â€¦" : "Get test funds"}
+        {busy ? "…" : "Get test funds"}
       </button>
       {mode === "burner" && (
         <button className="btn tiny ghost" onClick={forgetBurner} title="Forget this demo wallet">
-          âœ•
+          ✕
         </button>
       )}
       {msg && <span className="chip-msg">{msg}</span>}
@@ -96,7 +96,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div>
-        {BRAND.name} Â· {BRAND.tagline}
+        {BRAND.name} · {BRAND.tagline}
       </div>
       <div className="muted">
         Unaudited software on Solana {CLUSTER}. Test funds only. Built on{" "}

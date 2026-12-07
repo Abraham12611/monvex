@@ -45,10 +45,10 @@ export function LineChart({
       ))}
       <text x={pad.l} y={H - 8} className="axis">{xFmt(x0)}</text>
       <text x={W - pad.r} y={H - 8} textAnchor="end" className="axis">{xFmt(x1)}</text>
-      {markers.filter((m) => m.x >= x0 && m.x <= x1).map((m) => (
+      {markers.filter((m) => m.x >= x0 && m.x <= x1).map((m, i) => (
         <g key={m.label}>
           <line x1={sx(m.x)} x2={sx(m.x)} y1={pad.t} y2={H - pad.b} className="marker" />
-          <text x={sx(m.x) + 4} y={pad.t + 12} className="axis marker-label">{m.label}</text>
+          <text x={sx(m.x) - 4} y={pad.t + 12 + i * 13} textAnchor="end" className="axis marker-label">{m.label}</text>
         </g>
       ))}
       {hline && (

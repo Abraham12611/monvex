@@ -22,7 +22,7 @@ export default function Demo() {
     try {
       const r = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       const j = await r.json();
-      setOut(j.ok ? `OK${j.signature ? ` Â· ${j.signature}` : ""}${j.note ? ` Â· ${j.note}` : ""}` : `Refused: ${j.error}`);
+      setOut(j.ok ? `OK${j.signature ? ` · ${j.signature}` : ""}${j.note ? ` · ${j.note}` : ""}` : `Refused: ${j.error}`);
       refresh();
       setTimeout(refresh, 4000);
     } catch (e: any) {
@@ -39,7 +39,7 @@ export default function Demo() {
       <p className="muted">Test tooling for judges and testers. None of this exists on mainnet builds.</p>
       <div className="grid2">
         <div className="card stack">
-          <h2>1 Â· Wallet and test funds</h2>
+          <h2>1 · Wallet and test funds</h2>
           {mode === "none" ? (
             <button className="btn" onClick={useBurner}>Create a demo wallet in this browser</button>
           ) : (
@@ -56,14 +56,14 @@ export default function Demo() {
           )}
         </div>
         <div className="card stack">
-          <h2>2 Â· Move a market (chaos)</h2>
+          <h2>2 · Move a market (chaos)</h2>
           <p className="small muted">A server-held test wallet trades the pm-AMM pool to push the YES price, so you can watch health change and trigger a liquidation. Trades are tagged and excluded from traction numbers.</p>
           <div className="field">
             <label>Market</label>
             <select value={sel?.address.toBase58() ?? ""} onChange={(e) => setMarket(e.target.value)}>
               {(listings.data ?? []).map((l) => (
                 <option key={l.address.toBase58()} value={l.address.toBase58()}>
-                  {l.name} Â· YES {pct(l.priceYes)}
+                  {l.name} · YES {pct(l.priceYes)}
                 </option>
               ))}
             </select>
@@ -74,14 +74,14 @@ export default function Demo() {
           </div>
           <div className="field"><label>Trade size (USDC, max 1,000)</label><input value={size} onChange={(e) => setSize(e.target.value)} /></div>
           <button className="btn" disabled={!sel || busy} onClick={() => call("/api/chaos", { market: sel!.market.toBase58(), direction: dir, sizeUsdc: Number(size) })}>
-            {busy ? "Workingâ€¦" : "Trade"}
+            {busy ? "Working…" : "Trade"}
           </button>
         </div>
       </div>
       {out && (
         <div className="card small">
-          {out.includes("Â· ") && out.startsWith("OK") ? (
-            <a href={explorerTx(out.split("Â· ")[1])} target="_blank" rel="noreferrer">{out}</a>
+          {out.includes("· ") && out.startsWith("OK") ? (
+            <a href={explorerTx(out.split("· ")[1])} target="_blank" rel="noreferrer">{out}</a>
           ) : (
             out
           )}

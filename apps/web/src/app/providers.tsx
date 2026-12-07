@@ -83,7 +83,7 @@ function Inner({ children }: { children: React.ReactNode }) {
         pushToast({ kind: "err", text: "Connect a wallet or create a demo wallet first." });
         return null;
       }
-      const id = pushToast({ kind: "pending", text: `${label}â€¦` });
+      const id = pushToast({ kind: "pending", text: `${label}…` });
       try {
         const tx = new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: cu }), ...ixs);
         tx.feePayer = signer.publicKey;

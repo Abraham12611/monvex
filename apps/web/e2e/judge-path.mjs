@@ -19,7 +19,7 @@ async function waitToast(re, ms = 90_000) {
   for (;;) {
     const t = await toasts();
     if (re.test(t)) return t;
-    if (/: (?!done)/.test(t) && /err|refused|failed|Connect|not/i.test(t) && !/â€¦/.test(t)) return t;
+    if (/: (?!done)/.test(t) && /err|refused|failed|Connect|not/i.test(t) && !/…/.test(t)) return t;
     if (Date.now() - t0 > ms) return `TIMEOUT: ${t}`;
     await page.waitForTimeout(1500);
   }

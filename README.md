@@ -8,7 +8,7 @@ Monvex lets holders of YES/NO tokens in [pm-AMM](https://predict-pm-amm.dev) pre
 - **Every loan matures before its market does.** Borrowing closes before expiry and positions are force-closed while the pool still trades. A late or disputed resolution cannot create bad debt.
 - **Borrowing power is a schedule, not a number.** It falls as expiry nears, by a formula taken from the pm-AMM's own volatility model, and the app shows every date it changes.
 
-Live demo (devnet): https://monvex-two.vercel.app Â· Risk disclosure: [RISKS.md](RISKS.md) Â· Plan and design: [plan/](plan/README.md)
+Live demo (devnet): https://monvex-two.vercel.app · Risk disclosure: [RISKS.md](RISKS.md) · Plan and design: [plan/](plan/README.md)
 
 > Hackathon build for Solana "Perps and Prediction Markets" (Dec 2026). Unaudited. Devnet. Test funds only.
 
@@ -28,25 +28,25 @@ Keeper / anyone:  if debt > liquidation value, or the market is in its forced-cl
 ### The risk engine (one screen)
 
 ```
-z      = Î¦â»Â¹(P_yes)                        pm-AMM quantile;   pool price P = Î¦((y âˆ’ x) / L_eff)
+z      = Φ⁻¹(P_yes)                        pm-AMM quantile;   pool price P = Φ((y − x) / L_eff)
 zr     = min(z_spot, z_ema)                 a pump cannot raise the limit (EMA, 10-minute time constant)
 d      = c / L_eff                          how far selling c tokens moves the pool
-exit   = c Â· Î¦(zr âˆ’ d) Â· (1 âˆ’ 2%)           provable lower bound of the pm-AMM sale (YESâ†’USDC is closed-form)
-H      = k Â· Ï†(z) Â· âˆš(horizon / Ï„) / P      the pm-AMM's own price volatility over the horizon
-stress = exit Â· (1 âˆ’ H âˆ’ J)                  J = jump buffer
-limit  = 60% Â· stress,  liquidation at 80% Â· stress
+exit   = c · Φ(zr − d) · (1 − 2%)           provable lower bound of the pm-AMM sale (YES→USDC is closed-form)
+H      = k · φ(z) · √(horizon / τ) / P      the pm-AMM's own price volatility over the horizon
+stress = exit · (1 − H − J)                  J = jump buffer
+limit  = 60% · stress,  liquidation at 80% · stress
 ```
 
-Under pm-AMM's Gaussian score model the price moves as `dP = Ï†(Î¦â»Â¹(P)) / âˆš(Tâˆ’t) Â· dW`, so the buffer is price-aware and time-aware with no lookup table. Example: 1,000 YES at 0.60 in a 50,000-token pool can borrow **261.6 USDC with 7 days left, 201.4 with 2 days, 147.7 with 1 day and 0 inside 6 hours**.
+Under pm-AMM's Gaussian score model the price moves as `dP = φ(Φ⁻¹(P)) / √(T−t) · dW`, so the buffer is price-aware and time-aware with no lookup table. Example: 1,000 YES at 0.60 in a 50,000-token pool can borrow **261.6 USDC with 7 days left, 201.4 with 2 days, 147.7 with 1 day and 0 inside 6 hours**.
 
-Lifecycle per market: **borrow window** â†’ **borrow cutoff** (no new debt) â†’ **forced close** (anyone may close; no penalty; 0.5% tip) â†’ end. Liquidation bonus is 3%. Bad debt is paid by the insurance reserve (10% of interest) and then by lenders. There is no auto-deleveraging.
+Lifecycle per market: **borrow window** → **borrow cutoff** (no new debt) → **forced close** (anyone may close; no penalty; 0.5% tip) → end. Liquidation bonus is 3%. Bad debt is paid by the insurance reserve (10% of interest) and then by lenders. There is no auto-deleveraging.
 
 ## What is real (with proof)
 
 | Claim | Evidence |
 |---|---|
-| A Monvex PDA signs pm-AMM `swap` by CPI and receives USDC | `anchor/tests/s1-spike.ts`; 446kâ€“563k CU per sale |
-| Full lifecycle against the real pm-AMM binary: supply, buy, deposit, borrow, refusals (over limit, unsafe withdraw, healthy liquidation, after cutoff, after end), repay, withdraw, price shock, liquidation, maturity close, resolution, settlement, lender exit with interest | `anchor/tests/lifecycle.ts` â†’ [`evidence/local-lifecycle.json`](evidence/local-lifecycle.json): **30/30 steps passed** |
+| A Monvex PDA signs pm-AMM `swap` by CPI and receives USDC | `anchor/tests/s1-spike.ts`; 446k–563k CU per sale |
+| Full lifecycle against the real pm-AMM binary: supply, buy, deposit, borrow, refusals (over limit, unsafe withdraw, healthy liquidation, after cutoff, after end), repay, withdraw, price shock, liquidation, maturity close, resolution, settlement, lender exit with interest | `anchor/tests/lifecycle.ts` → [`evidence/local-lifecycle.json`](evidence/local-lifecycle.json): **30/30 steps passed** |
 | Liquidation example | sold 1,609.93 YES into pm-AMM for 652.04 USDC: bonus 19.56, debt repaid 353.50, returned to borrower 278.98, no bad debt |
 | Maturity close example | proceeds 480.71, tip 2.40, debt 20.00, returned 458.31 |
 | Settlement after resolution | claimed 957.84 USDC of winnings, repaid 20.00, returned 937.84 |
@@ -61,7 +61,7 @@ No audit. No mainnet deployment. Parameters change without a timelock in this bu
 
 4,000 paths per cell, 7-day markets, a keeper that checks every 60 s with 30 s latency, and positions sized at 2% of pool depth.
 - **Pure pm-AMM dynamics (no news jumps): zero bad debt** in every configuration.
-- **News jumps are the binding risk.** With the default parameters (k=4, 1 h horizon, J=5%, LTV 60/80), one moderate jump a day (sd 0.5 in quantile, roughly a 50% market moving to 31%) gives bad debt on 2.4â€“2.9% of positions. The proposed mainnet parameters (k=5, 2 h horizon, J=10%, LTV 50/75) give 0.1â€“0.4%. Large jumps (sd 1.0) give 4â€“8%. A conservative set is in `risk-sim/results/montecarlo_conservative.md`.
+- **News jumps are the binding risk.** With the default parameters (k=4, 1 h horizon, J=5%, LTV 60/80), one moderate jump a day (sd 0.5 in quantile, roughly a 50% market moving to 31%) gives bad debt on 2.4–2.9% of positions. The proposed mainnet parameters (k=5, 2 h horizon, J=10%, LTV 50/75) give 0.1–0.4%. Large jumps (sd 1.0) give 4–8%. A conservative set is in `risk-sim/results/montecarlo_conservative.md`.
 - Most simulated positions are liquidated or force-closed because the simulated borrowers max out and never repay while borrowing power decays toward expiry. That is the designed forced deleveraging, and the app shows the margin-call date up front.
 
 ## Why pm-AMM, and not another venue
@@ -71,7 +71,7 @@ No audit. No mainnet deployment. Parameters change without a timelock in this bu
 | Order book (Polymarket, Kalshi, Jupiter Forecast) | Exit liquidity is off-chain or behind makers, so a program cannot compute or execute the exit. EVM lenders need signed prices and centralized liquidation. |
 | LMSR / constant-product AMM | No closed-form, expiry-aware volatility. LP liquidity does not follow the market's lifetime. |
 | Parimutuel | Positions are not tradeable tokens, so there is nothing to collateralize or sell. |
-| **pm-AMM** | On-chain deterministic exit with a closed-form sale value, a built-in volatility model for time-aware haircuts, and liquidity that decays as âˆš(Tâˆ’t) on a known schedule. |
+| **pm-AMM** | On-chain deterministic exit with a closed-form sale value, a built-in volatility model for time-aware haircuts, and liquidity that decays as √(T−t) on a known schedule. |
 
 ## Layout
 
