@@ -55,10 +55,10 @@
   .dark .foot { color: #7e8698; }
 
   /* 1 title */
-  .s-title { background: var(--ink) url("/art/hero.jpg") right center / auto 100% no-repeat; }
+  .slide.s-title { background: var(--ink) url("/art/hero.jpg") right center / auto 100% no-repeat; }
   .s-title::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--ink) 34%, rgba(7, 10, 18, 0.55) 58%, rgba(7, 10, 18, 0) 78%); }
   .s-title::after { content: ""; position: absolute; width: 1100px; height: 1100px; left: -420px; bottom: -760px; z-index: -1; background: radial-gradient(closest-side, rgba(43, 89, 255, 0.45), transparent); }
-  .s-title h1 { font-size: 150px; max-width: 1100px; }
+  .s-title h1 { font-size: 124px; max-width: 1080px; }
 
   /* 2 problem */
   .quote { font-family: var(--display); font-size: 56px; letter-spacing: -0.035em; line-height: 1.08; font-weight: 600; }
@@ -101,7 +101,7 @@
   /* 7 lifecycle */
   .tl { position: relative; margin-top: 72px; height: 260px; }
   .tl .bar { position: absolute; left: 0; right: 0; top: 40px; height: 14px; border-radius: 99px; background: linear-gradient(90deg, var(--accent) 0 58%, var(--watch) 58% 82%, var(--bad) 82% 100%); }
-  .tl .pt { position: absolute; top: 24px; transform: translateX(-50%); text-align: center; width: 300px; }
+  .tl .pt { position: absolute; top: 24px; transform: translateX(-50%); text-align: center; width: 280px; }
   .tl .pt i { display: block; width: 46px; height: 46px; border-radius: 50%; background: #fff; border: 8px solid currentColor; margin: 0 auto 22px; }
   .tl .pt b { display: block; font-family: var(--display); font-size: 34px; letter-spacing: -0.03em; color: var(--text); }
   .tl .pt span { display: block; font-size: 22px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
@@ -135,18 +135,18 @@
   .stat strong { color: var(--text); font-weight: 600; }
 
   /* 11 risks */
-  .risks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 56px; }
-  .risk { background: var(--panel); border: 1px solid var(--line); border-radius: 30px; padding: 34px 36px; }
-  .risk b { display: block; font-family: var(--display); font-size: 36px; letter-spacing: -0.03em; margin-bottom: 8px; }
-  .risk span { font-size: 24px; color: var(--muted); line-height: 1.4; }
-  .risk .tag { float: right; font-size: 18px; font-weight: 600; padding: 6px 14px; border-radius: 99px; }
+  .risks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 56px; flex: 1; }
+  .risk { background: var(--panel); border: 1px solid var(--line); border-radius: 30px; padding: 44px 48px; display: flex; flex-direction: column; justify-content: center; }
+  .risk b { display: block; font-family: var(--display); font-size: 46px; letter-spacing: -0.03em; margin-bottom: 8px; }
+  .risk span { font-size: 28px; color: var(--muted); line-height: 1.45; }
+  .risk span.tag { font-size: 18px; align-self: flex-start; margin-bottom: 18px; font-size: 18px; font-weight: 600; padding: 6px 14px; border-radius: 99px; }
 
   /* 12 close */
   .s-close { background: #2a5bff url("/art/cta.jpg") right center / auto 100% no-repeat; color: #fff; }
   .s-close .top, .s-close .foot { color: #dbe3ff; }
   .s-close .brand { color: #fff; }
   .s-close h1 em { color: #cdd8ff; }
-  .links { display: flex; gap: 20px; margin-top: 56px; flex-wrap: wrap; }
+  .links { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 56px; }
   .links span { font-size: 28px; font-weight: 500; padding: 18px 30px; border-radius: 99px; background: #fff; color: var(--ink); }
   .links span.g { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
 
@@ -252,8 +252,8 @@
       <text x="478" y="305" text-anchor="middle" fill="#cfd5e2" font-size="21">borrow USDC</text>
       <!-- arrows monvex<->pool -->
       <path d="M1040 170 C1110 120 1150 120 1206 150" stroke="#8ea6ff" stroke-width="4" marker-end="url(#ah)" fill="none" />
-      <text x="1110" y="98" text-anchor="middle" fill="#fff" font-size="23" font-weight="600">1 · value</text>
-      <text x="1110" y="128" text-anchor="middle" fill="#98a1b3" font-size="20">exact sale return</text>
+      <text x="1110" y="56" text-anchor="middle" fill="#fff" font-size="23" font-weight="600">1 · value</text>
+      <text x="1110" y="86" text-anchor="middle" fill="#98a1b3" font-size="20">exact sale return</text>
       <path d="M1040 300 C1110 350 1150 350 1206 320" stroke="#8ea6ff" stroke-width="4" marker-end="url(#ah)" fill="none" />
       <text x="1110" y="392" text-anchor="middle" fill="#fff" font-size="23" font-weight="600">2 · liquidate</text>
       <text x="1110" y="422" text-anchor="middle" fill="#98a1b3" font-size="20">sell in the same transaction</text>
@@ -321,7 +321,7 @@ limit    = 60% · stressed</div>
         <line x1="728" y1="30" x2="728" y2="470" stroke="#b98000" stroke-width="3" stroke-dasharray="8 8" />
         <line x1="770" y1="30" x2="770" y2="470" stroke="#d93b36" stroke-width="3" stroke-dasharray="8 8" />
         <text x="716" y="28" fill="#b98000" font-size="20" text-anchor="end">borrow cutoff</text>
-        <text x="780" y="508" fill="#d93b36" font-size="20" text-anchor="middle">force close</text>
+        <text x="800" y="508" fill="#d93b36" font-size="20" text-anchor="end">force close</text>
         <circle cx="70" cy="52" r="10" fill="#2b59ff" /><text x="92" y="88" fill="#0a0b0d" font-size="22" font-weight="600">Today: 45% of mark</text>
         <text x="70" y="508" fill="#646b78" font-size="20">today</text>
       </svg>
@@ -342,10 +342,10 @@ limit    = 60% · stressed</div>
   </div>
   <div class="tl">
     <div class="bar"></div>
-    <div class="pt" style="left:4%;color:var(--accent)"><i></i><b>Borrow</b><span>open, deposit, borrow, repay</span></div>
+    <div class="pt" style="left:9%;color:var(--accent)"><i></i><b>Borrow</b><span>open, deposit, borrow, repay</span></div>
     <div class="pt" style="left:58%;color:var(--watch)"><i></i><b>Borrow cutoff</b><span>1 day before the end<br />no new debt</span></div>
     <div class="pt" style="left:82%;color:var(--bad)"><i></i><b>Forced close</b><span>6 hours before the end<br />no penalty · 0.5% tip</span></div>
-    <div class="pt" style="left:96%;color:var(--ink)"><i></i><b>Market ends</b><span>no loans open</span></div>
+    <div class="pt" style="left:92%;color:var(--ink)"><i></i><b>Market ends</b><span>no loans open</span></div>
   </div>
 </section>
 
@@ -380,7 +380,7 @@ limit    = 60% · stressed</div>
   <div class="cols" style="grid-template-columns:1.45fr 1fr">
     <div>
       <div class="eyebrow">Liquidation, on devnet</div>
-      <h2>Anyone can liquidate. <em>Same pool, one transaction.</em></h2>
+      <h2 style="font-size:76px">Anyone can liquidate. <em>Same pool, one transaction.</em></h2>
       <p class="lead" style="font-size:30px">After three price shocks, a borrower at 95% of the limit was liquidated: <b style="color:#fff">174.78 YES</b> sold into pm-AMM for <b style="color:#fff">61.41 USDC</b>.</p>
       <div class="wf" style="margin-top:48px">
         <div class="r"><span>Sale proceeds</span><div class="track"><i style="left:0;width:100%;background:#2b59ff"></i></div><b>61.41</b></div>
@@ -402,7 +402,7 @@ limit    = 60% · stressed</div>
     <div style="display:flex;flex-direction:column;gap:32px">
       <div>
         <div class="eyebrow">Evidence</div>
-        <h2>One risk model. <em>Three implementations.</em></h2>
+        <h2 style="font-size:72px">One risk model. <em>Three implementations.</em></h2>
       </div>
       <div class="art" style="height:470px;background-image:url('/pitch/proof.jpg');background-color:var(--ink)"></div>
     </div>
@@ -430,12 +430,12 @@ limit    = 60% · stressed</div>
 
 <!-- 12 · Close -->
 <section class="slide s-close" data-time="02:40 – 03:00 · Close" data-note="Monvex. Borrow against your prediction, and keep your position.">
-  <div class="top"><span class="brand"><img src="/icon.svg" alt="" style="border-radius:12px" />Monvex</span><span class="pageno">Built on pm-AMM by PREDICT</span></div>
+  <div class="top"><span class="brand"><img src="/icon.svg" alt="" style="border-radius:12px" />Monvex</span><span class="pageno"></span></div>
   <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
-    <h1 style="max-width:1150px">Borrow against your prediction. <em>Keep your position.</em></h1>
+    <h1 style="max-width:980px;font-size:112px">Borrow against your prediction. <em>Keep your position.</em></h1>
     <div class="links"><span>monvex-two.vercel.app</span><span class="g">github.com/Abraham12611/monvex</span></div>
   </div>
-  <div class="foot">Solana devnet · unaudited · test funds only</div>
+  <div class="foot">Built on pm-AMM by PREDICT · Solana devnet · unaudited · test funds only</div>
 </section>
 
 </div>
