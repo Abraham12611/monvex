@@ -1,4 +1,4 @@
-﻿# Build plan
+# Build plan
 
 Clock: all times are **CET (UTC+1)**, plan written Sat 5 Dec 2026, 15:15. Hard deadline Tue 8 Dec, 22:00 CET (16:00 ET). **Target submission Tue 14:00 CET.**
 IDs (`P1.6`, `G1`, `S2`) are used by the tracker, commit messages, and the risk register. Mark progress in `04-progress-tracker.md`.

@@ -1,4 +1,4 @@
-﻿# Environments and configuration
+# Environments and configuration
 
 ## 1. Environments
 

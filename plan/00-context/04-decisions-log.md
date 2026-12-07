@@ -1,4 +1,4 @@
-﻿# Decisions log (ADR-lite)
+# Decisions log (ADR-lite)
 
 Format: **ID**, status (`decided` / `open` / `superseded`), decision, why, consequence. Add new entries at the bottom. Never delete; mark superseded.
 

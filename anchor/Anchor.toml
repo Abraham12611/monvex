@@ -1,4 +1,4 @@
-﻿[toolchain]
+[toolchain]
 anchor_version = "1.2.2"
 
 [features]

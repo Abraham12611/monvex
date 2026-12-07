@@ -1,4 +1,4 @@
-﻿# Monvex
+# Monvex
 
 **Borrow against your prediction. Keep your position.**
 

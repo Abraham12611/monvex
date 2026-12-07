@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Monvex end-to-end lifecycle on a local validator with the real pm-AMM binary.
  * Run: anchor test --validator legacy   (Anchor.toml points its test script here)
  *

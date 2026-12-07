@@ -39,4 +39,4 @@ jobs:
       - run: pip install numpy scipy
       - name: vectors are reproducible
         run: |
-          if [ -f risk-sim/ref_model.py ]; then python risk-sim/ref_model.py --check; else echo "no reference model yet"; fi
+          python risk-sim/ref_model.py --check && python risk-sim/gen_vectors.py --check

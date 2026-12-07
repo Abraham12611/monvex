@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Monvex keeper: keeps listing EMAs fresh, liquidates unhealthy positions, closes positions in
  * the forced-close window, and settles positions on resolved markets. Correctness never depends
  * on it (every action is permissionless and re-checked on-chain); it provides liveness.

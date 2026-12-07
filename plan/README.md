@@ -1,4 +1,4 @@
-﻿# Project plan: borrow against prediction-market positions on Solana
+# Project plan: borrow against prediction-market positions on Solana
 
 > Brand name: **Monvex** (chosen by the user on 5 Dec 2026; see `00-context/04-decisions-log.md` D-001).
 > Internal code identifiers are brand-neutral on purpose (`pm_credit`, `@pmcredit/sdk`), so renaming the brand never touches code.

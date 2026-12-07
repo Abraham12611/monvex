@@ -1,4 +1,4 @@
-﻿# Product overview
+# Product overview
 
 > Brand: **Monvex** (see D-001). "the protocol" = the Anchor program `pm_credit`. "the app" = the web app.
 

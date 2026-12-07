@@ -1,4 +1,4 @@
-﻿# UX and brand
+# UX and brand
 
 ## Principles
 

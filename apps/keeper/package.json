@@ -1,17 +1,17 @@
-﻿{
-    "name":  "@monvex/keeper",
-    "private":  true,
-    "version":  "0.1.0",
-    "scripts":  {
-                    "start":  "tsx keeper.ts",
-                    "dry":  "KEEPER_DRY_RUN=1 tsx keeper.ts",
-                    "prestart":  "node sync-sdk.mjs"
-                },
-    "dependencies":  {
-                         "@anchor-lang/core":  "^1.0.1",
-                         "@pm-amm/sdk":  "0.2.0",
-                         "@solana/spl-token":  "^0.4.14",
-                         "@solana/web3.js":  "^1.98.4",
-                         "tsx":  "^4.19.0"
-                     }
+{
+  "name": "@monvex/keeper",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "prestart": "node sync-sdk.mjs",
+    "start": "tsx keeper.ts",
+    "dry": "KEEPER_DRY_RUN=1 tsx keeper.ts"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.0.1",
+    "@pm-amm/sdk": "0.2.0",
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.98.4",
+    "tsx": "^4.19.0"
+  }
 }

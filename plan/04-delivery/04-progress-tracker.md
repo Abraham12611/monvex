@@ -1,4 +1,4 @@
-﻿# Progress tracker
+# Progress tracker
 
 Legend: `[ ]` not started, `[~]` in progress, `[x]` done and verified, `[!]` blocked, `[-]` cut (write the reason).
 Update this file at every checkpoint. Columns: ID, task, status, started, done, evidence (commit, signature, or note).

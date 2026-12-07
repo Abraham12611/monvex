@@ -1,4 +1,4 @@
-﻿/**
+/**
  * SPIKE S1 + S2 (partial): can a program-derived address sign pm-AMM `swap` by CPI,
  * and what does it cost in compute units?
  *
