@@ -67,7 +67,7 @@ function WalletChip() {
     try {
       const r = await fetch("/api/faucet", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet: signer.publicKey.toBase58() }) });
       const j = await r.json();
-      setMsg(j.ok ? `+${j.amount ?? 1000} test USDC${j.note ? ` ${j.note}` : ""}` : j.error ?? "Faucet refused");
+      setMsg(j.ok ? `+${j.amount ?? 1000} test USDC${j.note ? ` ${j.note}` : ""}` : `${j.error ?? "Faucet refused"}${j.note ? ` (${j.note})` : ""}`);
       refresh();
       setTimeout(refresh, 4000);
     } catch (e: any) {

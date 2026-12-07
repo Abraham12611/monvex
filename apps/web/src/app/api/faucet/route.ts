@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server";
 import { Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, SystemProgram, Transaction, sendAndConfirmTransaction } from "@solana/web3.js";
+import { createAssociatedTokenAccountIdempotentInstruction, createTransferCheckedInstruction, getAssociatedTokenAddressSync } from "@solana/spl-token";
+
+const USDC_MINT = new PublicKey(process.env.NEXT_PUBLIC_USDC_MINT || "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ");
+/** Test USDC sent from the operator wallet when the upstream pm-AMM faucet is out (daily cap). */
+const FALLBACK_USDC = 100;
+const fallbackPaid = new Set<string>();
 
 export const runtime = "nodejs";
 
@@ -35,12 +41,32 @@ export async function POST(req: Request) {
       note = `SOL drip failed: ${String(e?.message ?? e).slice(0, 80)}`;
     }
   }
+  let upstreamError = "";
   try {
     const r = await fetch("https://pm-amm-devnet.vercel.app/api/faucet", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet: key }) });
     const j = await r.json();
-    if (!j.ok) return NextResponse.json({ ok: !!note, error: j.error ?? `pm-AMM faucet: HTTP ${r.status}`, note });
-    return NextResponse.json({ ok: true, amount: j.amount, signature: j.signature, note });
+    if (j.ok) return NextResponse.json({ ok: true, amount: j.amount, signature: j.signature, note });
+    upstreamError = j.error ?? `pm-AMM faucet: HTTP ${r.status}`;
   } catch (e: any) {
-    return NextResponse.json({ ok: false, error: String(e?.message ?? e), note });
+    upstreamError = String(e?.message ?? e);
   }
+  // Upstream faucet refused (usually its daily cap). Send a smaller amount from the operator wallet instead.
+  if (secret && !fallbackPaid.has(key)) {
+    try {
+      const conn = new Connection(process.env.NEXT_PUBLIC_RPC_URL || "https://api.devnet.solana.com", "confirmed");
+      const op = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(secret)));
+      const from = getAssociatedTokenAddressSync(USDC_MINT, op.publicKey);
+      const to = getAssociatedTokenAddressSync(USDC_MINT, wallet);
+      const tx = new Transaction().add(
+        createAssociatedTokenAccountIdempotentInstruction(op.publicKey, to, wallet, USDC_MINT),
+        createTransferCheckedInstruction(from, USDC_MINT, to, op.publicKey, BigInt(FALLBACK_USDC) * 1_000_000n, 6),
+      );
+      const signature = await sendAndConfirmTransaction(conn, tx, [op]);
+      fallbackPaid.add(key);
+      return NextResponse.json({ ok: true, amount: FALLBACK_USDC, signature, note: note ? `${note} (backup faucet)` : "(backup faucet)" });
+    } catch (e: any) {
+      upstreamError += ` · backup faucet failed: ${String(e?.message ?? e).slice(0, 80)}`;
+    }
+  }
+  return NextResponse.json({ ok: false, error: upstreamError, note });
 }

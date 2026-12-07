@@ -196,3 +196,5 @@ Next: deploy to devnet as soon as SOL lands; run devnet-setup; evidence run on d
 ### 2026-12-07 05:00
 Done: devnet deploy, bootstrap (4 listings, pool 2,200), keeper in Actions, devnet evidence 19/19, live-site browser e2e, encoding fix, submission kit (docs/submission.md). Repo public.
 Next: testers/traction, videos (user), optional Helius RPC key to remove public-RPC 429s.
+
+- 2026-12-07: UI redesign shipped (light Reflect-style theme, dark hero, illustrated market cards, FAQ, CTA banner, new footer). Art from fal: logo + empty state (Recraft V4.1 Pro vector), hero + security art (GPT Image 2.6 Sunburst), market collages (Nano Banana 2.1), CTA banner (Nano Banana Pro). Faucet now falls back to 100 test USDC from the faucet wallet when the pm-AMM faucet hits its daily cap. E2E judge path passes (118 s); screenshots refreshed.
