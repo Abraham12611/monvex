@@ -1,0 +1,33 @@
+{
+  "programId": "4LFeZaPt9HTiMHTCmbwE9D1K6RmuTP32Bsr4Cx6um44f",
+  "operator": "4ACQRcNSQjk2BZ8TCPxDtjDbk821yETQhmqu36UbERmc",
+  "faucetIndex": 8,
+  "guardian": "7Tdot4yEqF9JEFZoGSmnw4Wy6AYSim94efoMyi3LymQt",
+  "config": "CXcQreXcpNYyUbkiLgpPmh8gyrN8czXfpJLEU1U29y4h",
+  "pool": "2YS2LeAmrzwcvpQk6uLkw5wMD15WR6w5RXYTxmEeAzcr",
+  "markets": {
+    "sol200": {
+      "market": "Ejbwsd2pJ1xCJg9QdgKxWuyjbTTUmEV2BEisZMLwpocK",
+      "name": "SOL above $200 on Dec 31?",
+      "listing": "2jrBC7Wh3ce4KXZc4JosiJ3QF3PUT19a6ztNeYzhjSKT"
+    },
+    "btc100": {
+      "market": "FRCLUbzUVyQUcn35XUgz7odhCta1hGVMAcE8kGY4Mae8",
+      "name": "BTC above $100k on Dec 31?",
+      "listing": "KPN8NzYcnJ2xz9LKNa4K6uvB6SxzvG5mftLuXewQ8mP"
+    },
+    "fedcut": {
+      "market": "69LcRBFLotqnFnxFKrTzvej8ADQ3wDJZQ7YLymGVEDoC",
+      "name": "Fed cuts rates in January?",
+      "listing": "G7PmBDgLmbqih239dYfd23pFDYTFTdFwdZCAcgHgwtg"
+    },
+    "fast-166353": {
+      "market": "GymcCcXgjCvbqYYvkiwCayrnzbigovDwdP8U2gsdQ9PJ",
+      "name": "Demo: SOL up in the next 3 hours?",
+      "endTs": 1796623896,
+      "listing": "2UpQJGxvvQhdjAADiC6Etct57eYqhN8Gf2rpmftEi3Uf"
+    }
+  },
+  "seeded": 2200,
+  "chaosWhale": "7zTDaBAJxzWo7v4aH1L5NVPLSJaKy9KGTiUDJUDWbcri"
+}
