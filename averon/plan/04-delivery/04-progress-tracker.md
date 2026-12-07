@@ -98,3 +98,4 @@ Update at every checkpoint. Columns: ID, task, status, started, done, evidence (
 - Mon 7 Dec 17:00: Q1–Q4 answered; spikes done; DFlow cut; matching by conditionId (D-A06r).
 - Mon 7 Dec 17:35: app deployed with live quotes; mirrors wait for devnet funding (airdrop + pm-AMM faucet rate-limited until ~19:00 CET).
 - Mon 7 Dec 19:35: mirrors live, truth test exact, in-app trade passes e2e. Remaining: traction, public repo split (for the other team), video.
+- Mon 7 Dec 20:00: pitch + technical video scripts (`docs/video-scripts/`) and 11-slide deck (`/pitch/index.html`, PNG + PDF in `docs/pitch-slides/`).

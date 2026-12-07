@@ -61,4 +61,4 @@ Vercel env (optional): `AVERON_FAUCET_KEYPAIR` (devnet faucet wallet for SOL and
 
 Everything in this folder. Third-party pieces: `@pm-amm/sdk` (MIT), Jupiter Prediction API, Pascal read API, Polymarket Gamma API. Art generated with fal (Recraft V4.1 Pro, GPT Image 2.6 Sunburst, Nano Banana 2.1).
 
-Plan, decisions and progress: [`plan/`](plan/README.md).
+Plan, decisions and progress: [`plan/`](plan/README.md). Video scripts: [`docs/video-scripts/`](docs/video-scripts/). Pitch deck: [`docs/pitch-slides/`](docs/pitch-slides/README.md) (live at https://averon-eight.vercel.app/pitch/index.html).
