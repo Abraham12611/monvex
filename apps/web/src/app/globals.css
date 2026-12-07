@@ -157,19 +157,20 @@ input[type="range"] { padding: 0; background: transparent; border: 0; accent-col
 .meter i { display: block; height: 100%; }
 .legend { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.78rem; }
 .timeline { position: relative; height: 54px; margin-top: 8px; }
-.timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 4px; border-radius: 99px; background: linear-gradient(90deg, var(--accent) 0 62%, var(--watch) 62% 84%, var(--bad) 84%); }
+.timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 4px; border-radius: 99px; background: linear-gradient(90deg, var(--accent) 0 50%, var(--watch) 50% 86%, var(--bad) 86%); }
 .timeline span { position: absolute; top: 8px; transform: translateX(-50%); font-size: 0.72rem; color: var(--muted); white-space: nowrap; padding-top: 18px; }
 .timeline span::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid currentColor; box-sizing: border-box; }
 
 .dark-band { background: var(--ink); color: #fff; border-radius: 28px; padding: 56px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; overflow: hidden; }
 .dark-band h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.04; letter-spacing: -0.04em; }
 .dark-band > div > p { color: #aab2c2; font-size: 1.02rem; }
-.dark-band img { width: 100%; max-width: 460px; justify-self: center; border-radius: 24px; display: block; }
+.dark-band img { width: 100%; max-width: 480px; justify-self: center; display: block; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
 .feat { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
 .feat div { background: var(--ink2); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 18px; padding: 18px; }
 .feat b { display: block; margin-bottom: 4px; font-weight: 600; }
 .feat span { color: #98a1b3; font-size: 0.9rem; }
-.feat .ico { width: 34px; height: 34px; border-radius: 10px; background: rgba(43, 89, 255, 0.18); color: #8ea6ff; display: grid; place-items: center; margin-bottom: 12px; font-size: 1rem; }
+.feat .ico { width: 36px; height: 36px; border-radius: 10px; background: rgba(43, 89, 255, 0.18); color: #8ea6ff; display: grid; place-items: center; margin-bottom: 12px; }
+.feat .ico svg { width: 20px; height: 20px; }
 @media (max-width: 900px) { .dark-band { grid-template-columns: 1fr; padding: 28px; } .feat { grid-template-columns: 1fr; } }
 
 .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -181,7 +182,7 @@ input[type="range"] { padding: 0; background: transparent; border: 0; accent-col
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { color: var(--muted); margin: 10px 0 0; }
 
-.banner { position: relative; overflow: hidden; border-radius: 28px; background: #2a5bff url("/art/cta.jpg") right center / cover no-repeat; color: #fff; padding: 64px 56px; min-height: 320px; display: flex; flex-direction: column; justify-content: center; }
+.banner { position: relative; overflow: hidden; border-radius: 28px; background: #2a5bff url("/art/cta.jpg") right center / auto 100% no-repeat; color: #fff; padding: 64px 56px; min-height: 320px; display: flex; flex-direction: column; justify-content: center; }
 .banner h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.02; letter-spacing: -0.045em; max-width: 620px; margin: 0 0 12px; }
 .banner p { color: #dbe3ff; max-width: 520px; margin: 0; font-size: 1.05rem; }
 @media (max-width: 900px) { .banner { padding: 36px 24px; background-position: 85% center; } }
@@ -211,7 +212,7 @@ input[type="range"] { padding: 0; background: transparent; border: 0; accent-col
 /* ---------- empty states ---------- */
 .empty { text-align: center; padding: 48px 24px; color: var(--muted); }
 .empty-card { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 48px 24px; text-align: center; color: var(--muted); }
-.empty-card img { width: 180px; height: 180px; display: block; margin: 0 auto 10px; }
+.empty-card img { width: 240px; height: 240px; display: block; margin: 0 auto 10px; }
 .empty-card h3 { color: var(--text); font-size: 1.3rem; margin-bottom: 6px; }
 .empty-card p { margin: 0 auto 20px; max-width: 420px; }
 .skeleton { background: linear-gradient(90deg, var(--panel2), #fff, var(--panel2)); background-size: 200% 100%; animation: sk 1.2s infinite; border-radius: 24px; min-height: 320px; }

@@ -107,8 +107,8 @@ export default function Home() {
             <div className="widget">
               <div className="timeline">
                 <span style={{ left: "6%", color: "var(--accent)" }}>Open</span>
-                <span style={{ left: "62%", color: "var(--watch)" }}>Borrow closes</span>
-                <span style={{ left: "84%", color: "var(--bad)" }}>Force close</span>
+                <span style={{ left: "50%", color: "var(--watch)" }}>Borrow closes</span>
+                <span style={{ left: "86%", color: "var(--bad)" }}>Force close</span>
               </div>
               <div className="legend"><span>Loans end before markets do</span><span>Market ends →</span></div>
             </div>
@@ -139,10 +139,10 @@ export default function Home() {
           <h2>Serious about solvency.</h2>
           <p>Lending against prediction tokens fails when the lender can&apos;t price them or can&apos;t sell them. The pm-AMM solves both on-chain.</p>
           <div className="feat">
-            <div><div className="ico">◎</div><b>No oracle</b><span>The pool is deterministic, so Monvex computes exactly what a sale of your collateral returns.</span></div>
-            <div><div className="ico">∿</div><b>Volatility from the model</b><span>The pm-AMM says how fast a price can move: dP = φ(Φ⁻¹(P)) / √(T−t) · dW. That is the stress buffer.</span></div>
-            <div><div className="ico">⇄</div><b>Same-pool liquidation</b><span>Collateral is sold into the same pool inside the liquidation transaction. No trusted bot.</span></div>
-            <div><div className="ico">◷</div><b>Closed before expiry</b><span>Borrowing stops a day early and loans close hours before the end, so resolution never touches a loan.</span></div>
+            <div><div className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="9" /><path d="M5.6 5.6l12.8 12.8" /></svg></div><b>No oracle</b><span>The pool is deterministic, so Monvex computes exactly what a sale of your collateral returns.</span></div>
+            <div><div className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M2 12c2.5-6 5.5-6 8 0s5.5 6 8 0 3-3 4-3" /></svg></div><b>Volatility from the model</b><span>The pm-AMM says how fast a price can move: dP = φ(Φ⁻¹(P)) / √(T−t) · dW. That is the stress buffer.</span></div>
+            <div><div className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8h14l-3-3M20 16H6l3 3" /></svg></div><b>Same-pool liquidation</b><span>Collateral is sold into the same pool inside the liquidation transaction. No trusted bot.</span></div>
+            <div><div className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></div><b>Closed before expiry</b><span>Borrowing stops a day early and loans close hours before the end, so resolution never touches a loan.</span></div>
           </div>
         </div>
         <img src="/art/secure.jpg" alt="" />
