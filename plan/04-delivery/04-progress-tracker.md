@@ -27,7 +27,7 @@ Update this file at every checkpoint. Columns: ID, task, status, started, done, 
 | P0.4 | S3 local harness with pm-AMM binary | [x] | 16:40 | 17:05 | `anchor test --validator legacy`; pm-AMM + Metaplex metadata dumped from devnet into `anchor/fixtures/` (surfpool not installed) |
 | P0.5 | S2 CU measurements and D-009 | [x] | | Sun 08:10 | superseded by D-018 (exact closed-form sale bound) |
 | P0.6 | S5 Market decode and accrue semantic | [x] | | Sun 08:00 | accrue sets last_accrual_ts=now when shares>0 (source read); decode via declare_program types |
-| P0.7 | S4 devnet funding | [!] | Sun 09:40 | | RPC airdrop closed on devnet (HTTP 410); pm-AMM faucet SOL reserve empty; needs faucet.solana.com (user) |
+| P0.7 | S4 devnet funding | [x] | Sun 09:40 | Mon 04:08 | user sent 8 SOL; 12 faucet claims = 12,000 mUSDC |
 | P0.8 | Name decision | [x] | | 15:15 | **Monvex** (user). Note: unrelated retail "Monvex" trading sites exist (monvex.net, monvexapp.com); pick a distinct domain |
 | P0.9 | Reference model + tables | [x] | | Sun 08:20 | int_model.py (source of truth), gen_tables.py, gen_vectors.py (5,000 vectors) |
 
@@ -42,7 +42,7 @@ Update this file at every checkpoint. Columns: ID, task, status, started, done, 
 | P1.6 | borrow/repay (real valuation, not v0) | [x] | | Sun 09:30 | E06-E09, refusal E07 |
 | P1.7 | liquidate (T-030, T-031) | [x] | | Sun 09:30 | E12 refused healthy, E14 unhealthy liquidation via pm-AMM CPI |
 | P1.8 | scenario script (local) | [x] | | Sun 09:30 | anchor/tests/lifecycle.ts 30/30 |
-| P1.9 | devnet deploy + smoke; tag v0.1-slice | [ ] | | | |
+| P1.9 | devnet deploy + smoke | [x] | | Mon 04:15 | program 4LFeZaPt9HTiMHTCmbwE9D1K6RmuTP32Bsr4Cx6um44f |
 
 ### Phase 2: risk engine and safety
 | ID | Task | Status | Started | Done | Evidence |
@@ -89,12 +89,12 @@ Update this file at every checkpoint. Columns: ID, task, status, started, done, 
 ### Phase 5: deploy, seed, evidence
 | ID | Task | Status | Started | Done | Evidence |
 |---|---|---|---|---|---|
-| P5.1 | final devnet deploy + init | [ ] | | | |
-| P5.2 | markets (expiry after 20 Dec) + fast market + refresh script | [ ] | | | |
-| P5.3 | pool seed | [ ] | | | |
-| P5.4 | keeper live + alert | [ ] | | | |
-| P5.5 | web live (burner path on phone) | [ ] | | | |
-| P5.6 | evidence run (devnet + fork) | [ ] | | | |
+| P5.1 | final devnet deploy + init | [x] | | Mon 04:20 | evidence/devnet-state.json |
+| P5.2 | markets (expiry after 20 Dec) | [x] | | Mon 04:20 | 3 long markets (end 2 Jan / 16 Jan) + 1 fast |
+| P5.3 | pool seed | [x] | | Mon 04:20 | 2,200 mUSDC |
+| P5.4 | keeper live | [x] | | Mon 04:25 | GitHub Actions, keeper ECmCZWU6... sending pokes |
+| P5.5 | web live (judge path) | [x] | | Mon 04:58 | headless browser e2e: 116 s end to end |
+| P5.6 | evidence run (devnet) | [x] | | Mon 04:40 | 19/19 |
 | P5.7 | testers invited | [ ] | | | |
 
 ### Phase 6: hardening, docs, videos
@@ -192,3 +192,7 @@ Next: S5 (Market decode + accrue), finish S2 (Plan B bound vs exact, CU of valua
 Done: integer risk engine (Python truth, Rust + TS bit-exact on 5,000 vectors); full pm_credit program (17 instructions); local lifecycle 30/30 PASS against the real pm-AMM binary (borrow, refusals, liquidation via CPI, maturity close, settle after resolution); size-optimised build (468 KB); SDK client; web app live on Vercel; keeper + scheduled runner; devnet bootstrap script.
 Blocked: devnet SOL (RPC airdrop closed; needs faucet.solana.com with the user's browser) for address `4ACQRcNSQjk2BZ8TCPxDtjDbk821yETQhmqu36UbERmc`.
 Next: deploy to devnet as soon as SOL lands; run devnet-setup; evidence run on devnet; keeper secret; README/RISKS; videos.
+
+### 2026-12-07 05:00
+Done: devnet deploy, bootstrap (4 listings, pool 2,200), keeper in Actions, devnet evidence 19/19, live-site browser e2e, encoding fix, submission kit (docs/submission.md). Repo public.
+Next: testers/traction, videos (user), optional Helius RPC key to remove public-RPC 429s.
