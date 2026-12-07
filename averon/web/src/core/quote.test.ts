@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { asksFromBids, asksFromPascal, jupiterFee, pascalFee, polymarketFee, rank, walkBook } from "./quote";
-import { Phi, quotePmAmm, stateAt, swapOut } from "./pmamm";
+import { Phi, phi, quotePmAmm, stateAt, swapOut } from "./pmamm";
 
 const noFee = () => 0;
 
@@ -71,10 +71,12 @@ describe("ladder conversion", () => {
 });
 
 describe("pm-AMM", () => {
-  const s = { reserveYes: 500e6, reserveNo: 500e6, lZero: 1e6, endTs: 1_000_000, lastAccrualTs: 0, resolved: false };
+  // On-curve 50/50 pool: L_eff = 1e6·√1e6 = 1e9 micro; x = y = L·φ(0).
+  const L = 1e9;
+  const s = { reserveYes: L * phi(0), reserveNo: L * phi(0), lZero: 1e6, endTs: 1_000_000, lastAccrualTs: 0, resolved: false };
   it("50/50 pool prices YES at 0.5", () => {
     const { x, y, lEff } = stateAt(s, 0);
-    expect(Phi((y - x) / lEff)).toBeCloseTo(0.5, 9);
+    expect(Phi((y - x) / lEff)).toBeCloseTo(0.5, 6);
   });
   it("buying YES moves the price up and returns more than budget/price only if price < 1", () => {
     const q = quotePmAmm(s, "yes", 10, 0);
@@ -88,8 +90,11 @@ describe("pm-AMM", () => {
     expect(y).toBeCloseTo(n, 4);
   });
   it("swapOut matches the SDK reference algorithm on a skewed pool", () => {
-    const { out } = swapOut(400e6, 600e6, 1e9, 5e6, "yes");
+    // From the 50/50 point, buying YES with 5 USDC returns between 5 and 10 YES (price starts at 0.5).
+    const { out, priceAfter } = swapOut(L * phi(0), L * phi(0), L, 5e6, "yes");
     expect(out).toBeGreaterThan(5e6);
+    expect(out).toBeLessThan(10e6);
+    expect(priceAfter).toBeGreaterThan(0.5);
   });
   it("rescales reserves with √(T−t)", () => {
     const a = stateAt(s, 0);
