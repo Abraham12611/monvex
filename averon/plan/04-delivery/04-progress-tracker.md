@@ -7,10 +7,10 @@ Update at every checkpoint. Columns: ID, task, status, started, done, evidence (
 
 | ID | Question | Status | Answer |
 |---|---|---|---|
-| Q1 | Who submits Averon (one submission per team) | [ ] | |
-| Q2 | Mainnet budget (0.3 SOL + ~$150 USDC to `averon-operator`) | [ ] | |
-| Q3 | Jupiter Portal key / DFlow key / Helius | [ ] | |
-| Q4 | Region for Jupiter test trades | [ ] | |
+| Q1 | Who submits Averon (one submission per team) | [x] | Someone else submits it (separate team) |
+| Q2 | Mainnet budget | [x] | None: mainnet read-only, devnet trades |
+| Q3 | API keys | [x] | Free only: keyless Jupiter, no DFlow |
+| Q4 | Region | [x] | Not in the US |
 
 ## 2. Wallets
 
@@ -38,10 +38,10 @@ Update at every checkpoint. Columns: ID, task, status, started, done, evidence (
 |---|---|---|---|---|---|
 | P0.0 | Plan written (`averon/plan/`) | [x] | Mon 10:20 | Mon 11:30 | this folder |
 | S1 | pm-AMM mainnet: markets, create cost, resolve authority | [ ] | | | |
-| S2 | Jupiter API: events, book, fees, order from browser, limit price | [ ] | | | |
-| S3 | DFlow metadata, fees, Proof verify | [ ] | | | |
-| S4 | Pascal read API | [ ] | | | |
-| S5 | Overlap count (≥ 3 events on ≥ 2 venues?) | [ ] | | | |
+| S2 | Jupiter API: events, book, fees | [x] | Mon 16:30 | Mon 16:55 | keyless works; orderbook = YES/NO bids ascending; fee = Polymarket fee + 2% builder; `evidence/spikes.json` |
+| S3 | DFlow | [-] | Mon 16:30 | Mon 16:40 | cut: prod 403 without key, dev host ENOTFOUND |
+| S4 | Pascal read API | [x] | Mon 16:35 | Mon 16:50 | `/api/v1/markets` (5,202), `/api/v1/books?symbols=` (≤50) |
+| S5 | Overlap count | [x] | Mon 16:40 | Mon 16:55 | **2,779** markets liquid on Jupiter and Pascal, exact conditionId join; `evidence/s5-overlap.json` |
 | P0.1 | `.gitignore` + wallets created, pubkeys recorded | [x] | Mon 11:30 | Mon 11:35 | keys in `averon/keys/` (git-ignored) on Codespace + laptop; Codespace default keypair unchanged (Monvex) |
 | P0.2 | Scaffold core + web | [ ] | | | |
 | P0.3 | Vercel project `averon` | [ ] | | | |
@@ -94,3 +94,4 @@ Update at every checkpoint. Columns: ID, task, status, started, done, evidence (
 ## 6. Log
 
 - Mon 7 Dec 11:30: plan written. Waiting on Q1–Q4.
+- Mon 7 Dec 17:00: Q1–Q4 answered; spikes done; DFlow cut; matching by conditionId (D-A06r).

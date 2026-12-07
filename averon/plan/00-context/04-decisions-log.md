@@ -25,3 +25,15 @@ Format: ID, decision, why, alternatives rejected, status. IDs use the `D-A` pref
 | Q2 | **Mainnet budget:** real SOL and USDC for the operator wallet. Proposal: 0.3 SOL (fees, market rent) + $150 USDC (3 mirror markets × $40 seed + test trades) | D-A05, D-A09, G2 | Quote-only on mainnet + pm-AMM execution on devnet |
 | Q3 | **API keys:** Jupiter Portal key (raises 0.5 req/s limit) and optionally a DFlow prod key. Helius free dev plan for RPC | Rate limits during demo | Keyless + server cache |
 | Q4 | Your region for test trades: Jupiter rejects buys from US/KR/AU IPs; DFlow needs Proof KYC | G2 test trades | Assume allowed region; verify in spike S2 |
+
+## Revisions after the user's answers and Phase 0 spikes (Mon 7 Dec, 17:00 CET)
+
+Answers: Q1 someone else submits Averon (separate team). Q2 **no mainnet money**. Q3 free tiers only (keyless Jupiter, no DFlow key). Q4 user is outside the US.
+
+| ID | Revised decision | Evidence |
+|---|---|---|
+| D-A04r | Venues: **Jupiter Predict** (Polymarket book, Solana) and **Pascal** (Solana CLOB) quoted live on mainnet; **Polymarket direct** shown as an off-Solana reference row (same book as Jupiter, without Jupiter's builder fee); **pm-AMM mirror markets on devnet** quoted and traded in-app. **DFlow cut**: prod API returns 403 without a key and the dev host no longer resolves. Mainnet venues get "Trade on venue ↗" deep links with the size pre-filled, no in-app mainnet execution (no budget to test fills) | `evidence/spikes.json` |
+| D-A06r | Matching is **exact by Polymarket conditionId**: Jupiter markets expose `conditionId`; Pascal markets reference the same `condition_id` and settle to Polymarket's resolution. No text parsing needed. The rules check becomes a settlement check: Pascal follows Polymarket; mirrors are resolved by the Averon operator following Polymarket | `evidence/s5-overlap.json`: 4,763 open joined markets, **2,779 with liquidity on both** |
+| D-A13 | Fees modelled exactly per market: Polymarket taker fee = `rate × (p(1−p))^exponent` per contract from Gamma `feeSchedule` when `feesEnabled`; Jupiter adds a **2% builder fee on trade value**; Pascal `taker_fee_rate × p(1−p)` (2%) | docs.jup.ag/user-docs/trade/predict/fees; docs.pascal.trade; Gamma `feeSchedule` |
+| D-A09r | Network: mainnet read-only for books; devnet for pm-AMM mirrors and all in-app trades (test USDC faucet) | Q2 |
+| D-A10r | `averon-operator` funded on devnet only | Q2 |
