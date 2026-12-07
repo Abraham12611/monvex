@@ -22,11 +22,8 @@ const USDC = new PublicKey("3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ");
 const PROGRAM = new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y");
 const kp = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(join(ROOT, "keys/averon-operator.json"), "utf8"))));
 const conn = new Connection(RPC, "confirmed");
-const wallet = {
-  publicKey: kp.publicKey,
-  signTransaction: async (t) => { t.partialSign?.(kp) ?? t.sign([kp]); return t; },
-  signAllTransactions: async (ts) => ts.map((t) => { t.partialSign?.(kp) ?? t.sign([kp]); return t; }),
-};
+const signOne = (t) => { if ("version" in t) t.sign([kp]); else t.partialSign(kp); return t; };
+const wallet = { publicKey: kp.publicKey, signTransaction: async (t) => signOne(t), signAllTransactions: async (ts) => ts.map(signOne) };
 const client = PmAmmClient.fromProvider(new AnchorProvider(conn, wallet, { commitment: "confirmed" }), PROGRAM, USDC);
 
 const catalog = JSON.parse(readFileSync(join(HERE, "../src/data/catalog.json"), "utf8"));
