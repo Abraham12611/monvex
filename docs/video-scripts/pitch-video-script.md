@@ -3,6 +3,7 @@
 Target length: about 3 minutes (about 430 spoken words at a relaxed pace).
 Format: screen recording of https://monvex-two.vercel.app at 1440x900 with voice-over. Face cam optional (first 15 s and last 10 s).
 Style reference: Draw and Roster Finance pitch videos (first-person problem, live product, one clear insight).
+Slides: [docs/pitch-slides](../pitch-slides/README.md) (live at https://monvex-two.vercel.app/pitch/index.html). Use them for the hook, problem, insight, liquidation numbers and close, and cut to the screen recording for the live demo.
 
 Before recording:
 - Fresh browser profile. Open the app and click **Use demo wallet** → **Get test funds**, and wait until the chip shows 1,000 USDC.
