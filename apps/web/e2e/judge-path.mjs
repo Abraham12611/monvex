@@ -41,9 +41,9 @@ for (let i = 0; i < 40; i++) {
 log("chip:", (await page.locator(".chip").innerText()).replace(/\s+/g, " "));
 
 await page.goto(`${URL}/markets`, { waitUntil: "networkidle" });
-await page.waitForSelector("tr.click", { timeout: 60_000 });
+await page.waitForSelector(".mcard", { timeout: 60_000 });
 await snap("02-markets");
-await page.locator("tr.click", { hasText: "BTC" }).first().click();
+await page.locator(".mcard", { hasText: "BTC" }).first().click();
 await page.waitForSelector("text=Borrow against this prediction", { timeout: 60_000 });
 await page.waitForTimeout(4000);
 await snap("03-market");

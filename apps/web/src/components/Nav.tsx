@@ -8,6 +8,7 @@ import { useMonvex } from "@/app/providers";
 import { BRAND, CLUSTER, DEMO_MODE } from "@/lib/config";
 import { useBalances } from "@/lib/hooks";
 import { short, usdc } from "@/lib/format";
+import { Mark } from "./Mark";
 
 const WalletMultiButton = dynamic(() => import("@solana/wallet-adapter-react-ui").then((m) => m.WalletMultiButton), { ssr: false });
 
@@ -23,10 +24,10 @@ export function Nav() {
   const path = usePathname();
   return (
     <header className="nav">
-      <Link href="/" className="brand">
-        <span className="logo">◆</span> {BRAND.name}
+      <Link href="/" className="brand" aria-label={`${BRAND.name} home`}>
+        <Mark /> {BRAND.name}
       </Link>
-      <nav>
+      <nav className="segnav">
         {LINKS.map(([href, label]) => (
           <Link key={href} href={href} className={path?.startsWith(href) ? "active" : ""}>
             {label}
@@ -38,6 +39,7 @@ export function Nav() {
           </Link>
         )}
       </nav>
+      <div className="nav-spacer" />
       <div className="nav-right">
         <span className="badge">{CLUSTER}</span>
         <WalletChip />
@@ -46,7 +48,6 @@ export function Nav() {
     </header>
   );
 }
-
 function WalletChip() {
   const { signer, mode, useBurner, forgetBurner, refresh } = useMonvex();
   const bal = useBalances(signer?.publicKey);
@@ -95,16 +96,43 @@ function WalletChip() {
 export function Footer() {
   return (
     <footer className="footer">
-      <div>
-        {BRAND.name} · {BRAND.tagline}
+      <div className="footer-inner">
+        <div>
+          <Link href="/" className="brand">
+            <Mark color="#fff" /> {BRAND.name}
+          </Link>
+          <p style={{ margin: "14px 0 0", color: "#aab2c2" }}>{BRAND.tagline}</p>
+          <p className="risk">
+            Unaudited software running on Solana {CLUSTER} with test funds only. Prediction-market tokens can go to zero; a borrowed position can be liquidated
+            if its price falls or as its market nears the end. Nothing here is financial advice.
+          </p>
+        </div>
+        <div>
+          <h4>App</h4>
+          <ul>
+            {LINKS.map(([href, label]) => (
+              <li key={href}><Link href={href}>{label}</Link></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul>
+            <li><a href={BRAND.repo} target="_blank" rel="noreferrer">Source code</a></li>
+            <li><a href={`${BRAND.repo}/blob/main/RISKS.md`} target="_blank" rel="noreferrer">Risk disclosures</a></li>
+            <li><a href={`${BRAND.repo}/tree/main/evidence`} target="_blank" rel="noreferrer">Devnet evidence</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Built on</h4>
+          <ul>
+            <li><a href="https://predict-pm-amm.dev" target="_blank" rel="noreferrer">pm-AMM by PREDICT</a></li>
+            <li><a href="https://solana.com" target="_blank" rel="noreferrer">Solana</a></li>
+            <li><a href="https://www.paradigm.xyz/2024/11/pm-amm" target="_blank" rel="noreferrer">pm-AMM paper</a></li>
+          </ul>
+        </div>
       </div>
-      <div className="muted">
-        Unaudited software on Solana {CLUSTER}. Test funds only. Built on{" "}
-        <a href="https://predict-pm-amm.dev" target="_blank" rel="noreferrer">
-          pm-AMM by PREDICT
-        </a>{" "}
-        (MIT). <a href={BRAND.repo}>Source</a>
-      </div>
+      <div className="wordmark" aria-hidden="true">monvex</div>
     </footer>
   );
 }

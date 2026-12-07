@@ -5,6 +5,9 @@ import { useMonvex } from "@/app/providers";
 import { BorrowPanel } from "@/components/BorrowPanel";
 import { LineChart } from "@/components/Chart";
 import { PositionPanel } from "@/components/PositionPanel";
+import { phaseOf } from "@/components/MarketCard";
+import { marketArt } from "@/lib/art";
+import Link from "next/link";
 import { explorerAddr } from "@/lib/config";
 import { dateTime, dur, pct, tokens } from "@/lib/format";
 import { useListing, useNow, usePositions } from "@/lib/hooks";
@@ -26,7 +29,14 @@ export default function MarketPage({ params }: { params: Promise<{ id: string }>
 
   return (
     <div>
-      <h1>{l.name}</h1>
+      <div className="mhead">
+        <div className="art" style={{ backgroundImage: `url(${marketArt(l.name)})` }} />
+        <div>
+          <Link href="/markets" className="small muted">← All markets</Link>
+          <h1>{l.name}</h1>
+          <span className={`pill ${phaseOf(l, now) === "Active" ? "ok" : "watch"}`}>{phaseOf(l, now)}</span>
+        </div>
+      </div>
       <div className="grid4">
         <div className="stat"><span>YES price (pm-AMM)</span><b>{pct(l.priceYes)}</b></div>
         <div className="stat"><span>Ends</span><b>{dur(l.endTs - now)}</b><div className="small muted">{dateTime(l.endTs)}</div></div>

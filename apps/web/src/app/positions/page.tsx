@@ -9,7 +9,17 @@ export default function Positions() {
   const { signer } = useMonvex();
   const positions = usePositions(signer?.publicKey ?? null);
   const listings = useListings();
-  if (!signer) return <div className="empty">Use the demo wallet or connect a wallet to see your positions.</div>;
+  if (!signer)
+    return (
+      <div>
+        <h1>Your positions</h1>
+        <div className="empty-card">
+          <img src="/art/empty.svg" alt="" />
+          <h3>No wallet connected</h3>
+          <p>Use the demo wallet (top right) or connect a wallet to see your positions.</p>
+        </div>
+      </div>
+    );
   const byKey = new Map((listings.data ?? []).map((l) => [l.address.toBase58(), l]));
   const rows = (positions.data ?? []).slice().sort((a, b) => a.status - b.status || b.openedTs - a.openedTs);
   return (
@@ -17,8 +27,11 @@ export default function Positions() {
       <h1>Your positions</h1>
       {positions.loading && <div className="empty">Loading…</div>}
       {!positions.loading && rows.length === 0 && (
-        <div className="empty">
-          No positions yet. <Link href="/markets">Pick a market</Link> to borrow against a prediction.
+        <div className="empty-card">
+          <img src="/art/empty.svg" alt="" />
+          <h3>No open positions yet</h3>
+          <p>Pick a market, buy YES or NO, and borrow USDC against it. Your loans show up here.</p>
+          <Link href="/markets" className="btn">Browse markets <span className="arr">↗</span></Link>
         </div>
       )}
       {rows.map((p) => {
