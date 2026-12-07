@@ -8,6 +8,7 @@ const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://averon-eight.vercel.app"),
   title: "Averon: best price for your exact size on Solana prediction markets",
   description: "Compare what your exact amount buys on Pascal, Jupiter Predict and pm-AMM for the same market, after fees and depth.",
   openGraph: { title: "Averon", description: "The best price for your exact size, on every Solana prediction market.", images: ["/art/hero.jpg"] },

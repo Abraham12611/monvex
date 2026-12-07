@@ -24,7 +24,7 @@ Update at every checkpoint. Columns: ID, task, status, started, done, evidence (
 | Gate | Time (CET) | Condition | Status | Actual | Notes |
 |---|---|---|---|---|---|
 | G0 | Mon 14:00 | Spikes answered, wallets created | [ ] | | |
-| G1 | Mon 20:00 | Core green, adapters live, ≥ 5 matched events | [ ] | | |
+| G1 | Mon 20:00 | Core green, adapters live, ≥ 5 matched events | [x] | Mon 17:30 | 240 matched markets live |
 | G2 | Tue 02:00 | Deployed; pm-AMM trade E2E; one Jupiter fill | [ ] | | |
 | G3 | Tue 10:00 | 3 mirrors, portfolio, judge path < 90 s | [ ] | | |
 | G4 | Tue 15:00 | Feature freeze | [ ] | | |
@@ -43,28 +43,28 @@ Update at every checkpoint. Columns: ID, task, status, started, done, evidence (
 | S4 | Pascal read API | [x] | Mon 16:35 | Mon 16:50 | `/api/v1/markets` (5,202), `/api/v1/books?symbols=` (≤50) |
 | S5 | Overlap count | [x] | Mon 16:40 | Mon 16:55 | **2,779** markets liquid on Jupiter and Pascal, exact conditionId join; `evidence/s5-overlap.json` |
 | P0.1 | `.gitignore` + wallets created, pubkeys recorded | [x] | Mon 11:30 | Mon 11:35 | keys in `averon/keys/` (git-ignored) on Codespace + laptop; Codespace default keypair unchanged (Monvex) |
-| P0.2 | Scaffold core + web | [ ] | | | |
-| P0.3 | Vercel project `averon` | [ ] | | | |
+| P0.2 | Scaffold web (core lives in `web/src/core`) | [x] | Mon 17:10 | Mon 17:30 | Next.js 15 app; vitest |
+| P0.3 | Vercel project `averon` | [x] | Mon 17:30 | Mon 17:32 | https://averon-eight.vercel.app (averon.vercel.app is taken by another project) |
 
 ### Phase 1: core and adapters
 | ID | Task | Status | Started | Done | Evidence |
 |---|---|---|---|---|---|
-| P1.1 | Types, fee models, book-walk quote + tests | [ ] | | | |
-| P1.2 | pm-AMM quote + devnet truth test | [ ] | | | |
-| P1.3 | Parser, matcher, rules diff + fixtures | [ ] | | | |
-| P1.4 | Adapters: jupiter, dflow, pascal, pmamm | [ ] | | | |
-| P1.5 | build-catalog script | [ ] | | | |
-| P1.6 | Router best single venue + savings | [ ] | | | |
+| P1.1 | Types, fee models, book-walk quote + tests | [x] | Mon 17:10 | Mon 17:20 | `web/src/core/quote.ts`; 16/16 tests |
+| P1.2 | pm-AMM quote + devnet truth test | [~] | Mon 17:10 | | `core/pmamm.ts` unit-tested; truth test waits for the first mirror |
+| P1.3 | Matcher | [x] | Mon 16:55 | Mon 17:05 | exact join by Polymarket conditionId (D-A06r); no text parsing needed |
+| P1.4 | Adapters: jupiter, pascal, pmamm | [x] | Mon 17:15 | Mon 17:25 | `lib/venues.ts`, `lib/hooks.ts`; browser-side (CORS ok); DFlow cut |
+| P1.5 | build-catalog script | [x] | Mon 17:00 | Mon 17:10 | 240 markets from 4,832 joined / 63,674 Jupiter / 5,201 Pascal |
+| P1.6 | Router best single venue + savings | [x] | Mon 17:20 | Mon 17:25 | `rank()` + "same contracts would cost $x more" |
 
 ### Phase 2: app and first trades
 | ID | Task | Status | Started | Done | Evidence |
 |---|---|---|---|---|---|
-| P2.1 | Brand, layout, wallet; logo + hero (fal) | [ ] | | | |
-| P2.2 | /compare | [ ] | | | |
-| P2.3 | /event/[id] quote panel, venue table, rules diff | [ ] | | | |
-| P2.4 | Read proxies (cache, validation, rate limit) | [ ] | | | |
+| P2.1 | Brand, layout, wallet; logo + hero (fal) | [x] | Mon 17:05 | Mon 17:30 | Recraft logo, GPT Image 2.6 hero + pool, Nano Banana compare art |
+| P2.2 | /compare | [x] | | Mon 17:30 | search, categories, live Pascal asks |
+| P2.3 | /m/[id] quote board, venue table, settlement panel | [x] | | Mon 17:30 | smoke: $10/$250/$1,000 quotes live, no page errors |
+| P2.4 | Read proxies | [-] | | | not needed: both APIs allow CORS, so each browser uses its own rate limit |
 | P2.5 | pm-AMM executor (Memo, minOut) | [ ] | | | |
-| P2.6 | Jupiter executor + tx allow-list | [ ] | | | |
+| P2.6 | Jupiter executor | [-] | | | no mainnet budget (Q2); deep links instead |
 | P2.7 | Deploy; first Jupiter + pm-AMM trades | [ ] | | | |
 
 ### Phase 3: mirrors, portfolio, polish
@@ -95,3 +95,4 @@ Update at every checkpoint. Columns: ID, task, status, started, done, evidence (
 
 - Mon 7 Dec 11:30: plan written. Waiting on Q1–Q4.
 - Mon 7 Dec 17:00: Q1–Q4 answered; spikes done; DFlow cut; matching by conditionId (D-A06r).
+- Mon 7 Dec 17:35: app deployed with live quotes; mirrors wait for devnet funding (airdrop + pm-AMM faucet rate-limited until ~19:00 CET).
