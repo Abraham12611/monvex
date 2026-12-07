@@ -40,7 +40,10 @@ pub fn supply_handler(ctx: Context<Supply>, amount: u64) -> Result<()> {
     accrue_pool(pool, cash, &params, now)?;
 
     let assets = lender_assets(pool, cash)?;
-    require!(assets + amount as u128 <= params.supply_cap as u128, PmcError::SupplyCap);
+    require!(
+        assets + amount as u128 <= params.supply_cap as u128,
+        PmcError::SupplyCap
+    );
     let supply = ctx.accounts.share_mint.supply as u128;
     let shares = to_u64((amount as u128) * (supply + VIRTUAL_SHARES) / (assets + VIRTUAL_ASSETS))?;
     require!(shares > 0, PmcError::Dust);
@@ -66,7 +69,11 @@ pub fn supply_handler(ctx: Context<Supply>, amount: u64) -> Result<()> {
         ),
         shares,
     )?;
-    emit!(Supplied { owner: ctx.accounts.user.key(), amount, shares });
+    emit!(Supplied {
+        owner: ctx.accounts.user.key(),
+        amount,
+        shares
+    });
     Ok(())
 }
 
@@ -102,7 +109,10 @@ pub fn withdraw_handler(ctx: Context<Withdraw>, shares: u64) -> Result<()> {
     let supply = ctx.accounts.share_mint.supply as u128;
     let amount = to_u64((shares as u128) * (assets + VIRTUAL_ASSETS) / (supply + VIRTUAL_SHARES))?;
     require!(amount > 0, PmcError::Dust);
-    require!(amount <= cash.saturating_sub(pool.reserve), PmcError::PoolLiquidityLow);
+    require!(
+        amount <= cash.saturating_sub(pool.reserve),
+        PmcError::PoolLiquidityLow
+    );
 
     token::burn(
         CpiContext::new(
@@ -125,6 +135,10 @@ pub fn withdraw_handler(ctx: Context<Withdraw>, shares: u64) -> Result<()> {
         seeds,
         amount,
     )?;
-    emit!(Withdrawn { owner: ctx.accounts.user.key(), amount, shares });
+    emit!(Withdrawn {
+        owner: ctx.accounts.user.key(),
+        amount,
+        shares
+    });
     Ok(())
 }

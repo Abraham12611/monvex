@@ -24,7 +24,15 @@ pub fn transfer_signed<'info>(
         return Ok(());
     }
     token::transfer(
-        CpiContext::new_with_signer(token_program.key(), Transfer { from, to, authority }, seeds),
+        CpiContext::new_with_signer(
+            token_program.key(),
+            Transfer {
+                from,
+                to,
+                authority,
+            },
+            seeds,
+        ),
         amount,
     )
 }
@@ -40,5 +48,15 @@ pub fn transfer_user<'info>(
     if amount == 0 {
         return Ok(());
     }
-    token::transfer(CpiContext::new(token_program.key(), Transfer { from, to, authority }), amount)
+    token::transfer(
+        CpiContext::new(
+            token_program.key(),
+            Transfer {
+                from,
+                to,
+                authority,
+            },
+        ),
+        amount,
+    )
 }

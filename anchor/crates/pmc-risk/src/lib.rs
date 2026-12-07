@@ -99,7 +99,11 @@ pub fn l_eff_bits(l_zero_bits: u128, tau_secs: i64) -> R<u128> {
     if tau_secs <= 0 {
         return Ok(0);
     }
-    let s = isqrt((tau_secs as u128).checked_mul(1_000_000_000_000).ok_or(RiskError::Overflow)?);
+    let s = isqrt(
+        (tau_secs as u128)
+            .checked_mul(1_000_000_000_000)
+            .ok_or(RiskError::Overflow)?,
+    );
     Ok(l_zero_bits.checked_mul(s).ok_or(RiskError::Overflow)? / 1_000_000)
 }
 
@@ -108,7 +112,9 @@ pub fn z_from_reserves(x_bits: u128, y_bits: u128, leff_bits: u128) -> R<i128> {
     if leff_bits == 0 {
         return Err(RiskError::MarketEnded);
     }
-    let diff = (y_bits as i128).checked_sub(x_bits as i128).ok_or(RiskError::Overflow)?;
+    let diff = (y_bits as i128)
+        .checked_sub(x_bits as i128)
+        .ok_or(RiskError::Overflow)?;
     let num = diff.checked_mul(E9).ok_or(RiskError::Overflow)?;
     Ok(num / leff_bits as i128)
 }
@@ -130,7 +136,15 @@ pub struct RiskParams {
 
 impl Default for RiskParams {
     fn default() -> Self {
-        Self { max_ltv_bps: 6000, liq_ltv_bps: 8000, k_x100: 400, horizon_secs: 3600, jump_bps: 500, max_depth_bps: 500, price_min_bps: 100 }
+        Self {
+            max_ltv_bps: 6000,
+            liq_ltv_bps: 8000,
+            k_x100: 400,
+            horizon_secs: 3600,
+            jump_bps: 500,
+            max_depth_bps: 500,
+            price_min_bps: 100,
+        }
     }
 }
 
@@ -148,14 +162,26 @@ pub struct Valuation {
 }
 
 /// side: 0 = YES collateral, 1 = NO collateral. `c` raw tokens (6 dp). Values in raw USDC.
-pub fn evaluate(side: u8, c: u64, z_spot_e9: i128, z_ema_e9: i128, leff_bits: u128, tau_secs: i64, p: &RiskParams) -> R<Valuation> {
+pub fn evaluate(
+    side: u8,
+    c: u64,
+    z_spot_e9: i128,
+    z_ema_e9: i128,
+    leff_bits: u128,
+    tau_secs: i64,
+    p: &RiskParams,
+) -> R<Valuation> {
     if c > MAX_COLLATERAL {
         return Err(RiskError::Overflow);
     }
     if leff_bits == 0 || tau_secs <= 0 {
         return Err(RiskError::MarketEnded);
     }
-    let (zs, ze) = if side == 0 { (z_spot_e9, z_ema_e9) } else { (-z_spot_e9, -z_ema_e9) };
+    let (zs, ze) = if side == 0 {
+        (z_spot_e9, z_ema_e9)
+    } else {
+        (-z_spot_e9, -z_ema_e9)
+    };
 
     let p_spot = cdf_e9(zs);
     let pmin = p.price_min_bps as i128 * (E9 / BPS as i128);
@@ -184,7 +210,11 @@ pub fn evaluate(side: u8, c: u64, z_spot_e9: i128, z_ema_e9: i128, leff_bits: u1
         isqrt(p.horizon_secs as u128 * (E9 * E9) as u128 / tau_secs as u128) as i128
     };
     let m = p.k_x100 as i128 * g_ref * ratio / (100 * E9);
-    let h = if p_ref == 0 { E9 } else { E9.min(m * E9 / p_ref) };
+    let h = if p_ref == 0 {
+        E9
+    } else {
+        E9.min(m * E9 / p_ref)
+    };
     let keep = (E9 - h - p.jump_bps as i128 * (E9 / BPS as i128)).max(0);
     let stressed = exit_value * keep as u128 / E9 as u128;
     Ok(Valuation {
@@ -204,7 +234,8 @@ pub fn evaluate(side: u8, c: u64, z_spot_e9: i128, z_ema_e9: i128, leff_bits: u1
 pub fn sale_floor(side: u8, amount: u64, z_ema_e9: i128, max_liq_slippage_bps: u16) -> u128 {
     let ze = if side == 0 { z_ema_e9 } else { -z_ema_e9 };
     let p = cdf_e9(ze) as u128;
-    amount as u128 * p * (BPS - PM_AMM_FEE_BPS) * (BPS - max_liq_slippage_bps as u128) / (E9 as u128 * BPS * BPS)
+    amount as u128 * p * (BPS - PM_AMM_FEE_BPS) * (BPS - max_liq_slippage_bps as u128)
+        / (E9 as u128 * BPS * BPS)
 }
 
 // ---------------------------------------------------------------------------
@@ -234,21 +265,26 @@ pub struct RateParams {
 
 impl Default for RateParams {
     fn default() -> Self {
-        Self { base_apr_bps: 200, slope1_bps: 800, slope2_bps: 4000, kink_bps: 8000 }
+        Self {
+            base_apr_bps: 200,
+            slope1_bps: 800,
+            slope2_bps: 4000,
+            kink_bps: 8000,
+        }
     }
 }
 
 pub fn utilization_bps(cash: u128, borrows: u128) -> u128 {
-    let tot = cash + borrows;
-    if tot == 0 {
-        0
-    } else {
-        borrows * BPS / tot
-    }
+    (borrows * BPS).checked_div(cash + borrows).unwrap_or(0)
 }
 
 pub fn apr_bps(util: u128, r: &RateParams) -> u128 {
-    let (base, s1, s2, kink) = (r.base_apr_bps as u128, r.slope1_bps as u128, r.slope2_bps as u128, r.kink_bps as u128);
+    let (base, s1, s2, kink) = (
+        r.base_apr_bps as u128,
+        r.slope1_bps as u128,
+        r.slope2_bps as u128,
+        r.kink_bps as u128,
+    );
     if util <= kink {
         base + s1 * util / kink
     } else {
@@ -296,12 +332,27 @@ pub struct Waterfall {
 }
 
 /// Caller incentive first (keeps liquidations live), then debt, then the borrower.
-pub fn waterfall(proceeds: u128, debt: u128, maturity: bool, liq_bonus_bps: u16, maturity_tip_bps: u16) -> Waterfall {
-    let bps = if maturity { maturity_tip_bps } else { liq_bonus_bps } as u128;
+pub fn waterfall(
+    proceeds: u128,
+    debt: u128,
+    maturity: bool,
+    liq_bonus_bps: u16,
+    maturity_tip_bps: u16,
+) -> Waterfall {
+    let bps = if maturity {
+        maturity_tip_bps
+    } else {
+        liq_bonus_bps
+    } as u128;
     let incentive = proceeds * bps / BPS;
     let rest = proceeds - incentive;
     let debt_paid = rest.min(debt);
-    Waterfall { incentive, debt_paid, returned: rest - debt_paid, remaining_debt: debt - debt_paid }
+    Waterfall {
+        incentive,
+        debt_paid,
+        returned: rest - debt_paid,
+        remaining_debt: debt - debt_paid,
+    }
 }
 
 #[cfg(test)]
@@ -310,7 +361,21 @@ mod unit {
 
     #[test]
     fn isqrt_floor() {
-        for n in [0u128, 1, 2, 3, 4, 15, 16, 17, 99, 100, 1_000_000, u64::MAX as u128, u128::MAX] {
+        for n in [
+            0u128,
+            1,
+            2,
+            3,
+            4,
+            15,
+            16,
+            17,
+            99,
+            100,
+            1_000_000,
+            u64::MAX as u128,
+            u128::MAX,
+        ] {
             let r = isqrt(n);
             assert!(r * r <= n);
             if let Some(next) = (r + 1).checked_mul(r + 1) {
@@ -348,8 +413,20 @@ mod unit {
         // c = 1000 tokens, P = 0.6, L_eff = 50,000 tokens, 7 days (plan 03-risk-engine.md section 4).
         let z = 253_347_103; // Phi^-1(0.6) * 1e9
         let leff = 50_000u128 * 1_000_000 * ONE_BITS;
-        let v = evaluate(0, 1_000_000_000, z, z, leff, 7 * 86_400, &RiskParams::default()).unwrap();
-        assert!((v.borrow_limit as i128 - 261_632_974).abs() < 50_000, "{v:?}");
+        let v = evaluate(
+            0,
+            1_000_000_000,
+            z,
+            z,
+            leff,
+            7 * 86_400,
+            &RiskParams::default(),
+        )
+        .unwrap();
+        assert!(
+            (v.borrow_limit as i128 - 261_632_974).abs() < 50_000,
+            "{v:?}"
+        );
         let v6h = evaluate(0, 1_000_000_000, z, z, leff, 21_600, &RiskParams::default()).unwrap();
         assert_eq!(v6h.borrow_limit, 0);
     }

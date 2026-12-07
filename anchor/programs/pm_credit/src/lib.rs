@@ -33,13 +33,34 @@ pub mod pm_credit {
     pub fn set_params(ctx: Context<AdminOnly>, params: Params) -> Result<()> {
         instructions::admin::set_params_handler(ctx, params)
     }
-    pub fn set_flags(ctx: Context<AdminOrGuardian>, paused_borrow: bool, paused_all: bool) -> Result<()> {
+    pub fn set_flags(
+        ctx: Context<AdminOrGuardian>,
+        paused_borrow: bool,
+        paused_all: bool,
+    ) -> Result<()> {
         instructions::admin::set_flags_handler(ctx, paused_borrow, paused_all)
     }
-    pub fn list_market(ctx: Context<ListMarket>, borrow_cutoff_secs: u32, force_close_secs: u32, max_collateral: u64, max_debt: u64) -> Result<()> {
-        instructions::admin::list_market_handler(ctx, borrow_cutoff_secs, force_close_secs, max_collateral, max_debt)
+    pub fn list_market(
+        ctx: Context<ListMarket>,
+        borrow_cutoff_secs: u32,
+        force_close_secs: u32,
+        max_collateral: u64,
+        max_debt: u64,
+    ) -> Result<()> {
+        instructions::admin::list_market_handler(
+            ctx,
+            borrow_cutoff_secs,
+            force_close_secs,
+            max_collateral,
+            max_debt,
+        )
     }
-    pub fn set_listing(ctx: Context<SetListing>, status: u8, max_collateral: u64, max_debt: u64) -> Result<()> {
+    pub fn set_listing(
+        ctx: Context<SetListing>,
+        status: u8,
+        max_collateral: u64,
+        max_debt: u64,
+    ) -> Result<()> {
         instructions::admin::set_listing_handler(ctx, status, max_collateral, max_debt)
     }
 

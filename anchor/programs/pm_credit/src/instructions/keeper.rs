@@ -34,9 +34,18 @@ pub fn poke_handler(ctx: Context<Poke>) -> Result<()> {
     accrue_market(&ctx.accounts.pm_amm_program.to_account_info(), &market_ai)?;
     let snap = fresh_snapshot(&load_market(&market_ai)?, now)?;
     let l = &mut ctx.accounts.listing;
-    l.ema_z_e9 = risk::ema_update(l.ema_z_e9 as i128, snap.z_e9, now - l.ema_ts, ctx.accounts.config.params.ema_tau_secs) as i64;
+    l.ema_z_e9 = risk::ema_update(
+        l.ema_z_e9 as i128,
+        snap.z_e9,
+        now - l.ema_ts,
+        ctx.accounts.config.params.ema_tau_secs,
+    ) as i64;
     l.ema_ts = now;
-    emit!(MarketPoked { listing: l.key(), z_spot_e9: snap.z_e9 as i64, ema_z_e9: l.ema_z_e9 });
+    emit!(MarketPoked {
+        listing: l.key(),
+        z_spot_e9: snap.z_e9 as i64,
+        ema_z_e9: l.ema_z_e9
+    });
     Ok(())
 }
 
@@ -102,8 +111,14 @@ pub fn liquidate_handler(ctx: Context<Liquidate>, amount: u64, min_output: u64) 
     let params = ctx.accounts.config.params;
     {
         let p = &ctx.accounts.position;
-        require!(p.status == position_status::OPEN && p.collateral > 0, PmcError::NothingToDo);
-        require!(ctx.accounts.listing.phase(now) != Phase::Ended, PmcError::MarketEnded);
+        require!(
+            p.status == position_status::OPEN && p.collateral > 0,
+            PmcError::NothingToDo
+        );
+        require!(
+            ctx.accounts.listing.phase(now) != Phase::Ended,
+            PmcError::MarketEnded
+        );
     }
 
     let market_ai = ctx.accounts.market.to_account_info();
@@ -124,7 +139,15 @@ pub fn liquidate_handler(ctx: Context<Liquidate>, amount: u64, min_output: u64) 
     let ema = ctx.accounts.listing.ema_z_e9 as i128;
     let maturity = ctx.accounts.listing.maturity_open(now);
     if !maturity {
-        let v = rk(risk::evaluate(side, collateral, snap.z_e9, ema, snap.leff_bits, snap.tau, &params.risk()))?;
+        let v = rk(risk::evaluate(
+            side,
+            collateral,
+            snap.z_e9,
+            ema,
+            snap.leff_bits,
+            snap.tau,
+            &params.risk(),
+        ))?;
         require!(debt > v.liq_value, PmcError::PositionHealthy);
     }
     let sell = amount.min(collateral);
@@ -137,7 +160,11 @@ pub fn liquidate_handler(ctx: Context<Liquidate>, amount: u64, min_output: u64) 
 
     let seeds: &[&[&[u8]]] = &[&[SEED_CUSTODY, pkey.as_ref(), &[cb]]];
     let before = ctx.accounts.custody_usdc.amount;
-    let dir = if side == 0 { pm_amm::types::SwapDirection::YesToUsdc } else { pm_amm::types::SwapDirection::NoToUsdc };
+    let dir = if side == 0 {
+        pm_amm::types::SwapDirection::YesToUsdc
+    } else {
+        pm_amm::types::SwapDirection::NoToUsdc
+    };
     pm_amm::cpi::swap(
         CpiContext::new_with_signer(
             ctx.accounts.pm_amm_program.key(),
@@ -162,19 +189,51 @@ pub fn liquidate_handler(ctx: Context<Liquidate>, amount: u64, min_output: u64) 
         min_output,
     )?;
     ctx.accounts.custody_usdc.reload()?;
-    let proceeds = ctx.accounts.custody_usdc.amount.checked_sub(before).ok_or(error!(PmcError::MathOverflow))?;
+    let proceeds = ctx
+        .accounts
+        .custody_usdc
+        .amount
+        .checked_sub(before)
+        .ok_or(error!(PmcError::MathOverflow))?;
     if regime_a {
         let floor = risk::sale_floor(side, sell, ema, params.max_liq_slippage_bps);
         require!(proceeds as u128 >= floor, PmcError::SlippageFloor);
     }
 
-    let wf = risk::waterfall(proceeds as u128, debt, maturity, params.liq_bonus_bps, params.maturity_tip_bps);
+    let wf = risk::waterfall(
+        proceeds as u128,
+        debt,
+        maturity,
+        params.liq_bonus_bps,
+        params.maturity_tip_bps,
+    );
     let custody_ai = ctx.accounts.custody.to_account_info();
     let from = ctx.accounts.custody_usdc.to_account_info();
     let tp = &ctx.accounts.token_program;
-    transfer_signed(tp, from.clone(), ctx.accounts.liquidator_usdc.to_account_info(), custody_ai.clone(), seeds, to_u64(wf.incentive)?)?;
-    transfer_signed(tp, from.clone(), ctx.accounts.vault.to_account_info(), custody_ai.clone(), seeds, to_u64(wf.debt_paid)?)?;
-    transfer_signed(tp, from, ctx.accounts.owner_usdc.to_account_info(), custody_ai, seeds, to_u64(wf.returned)?)?;
+    transfer_signed(
+        tp,
+        from.clone(),
+        ctx.accounts.liquidator_usdc.to_account_info(),
+        custody_ai.clone(),
+        seeds,
+        to_u64(wf.incentive)?,
+    )?;
+    transfer_signed(
+        tp,
+        from.clone(),
+        ctx.accounts.vault.to_account_info(),
+        custody_ai.clone(),
+        seeds,
+        to_u64(wf.debt_paid)?,
+    )?;
+    transfer_signed(
+        tp,
+        from,
+        ctx.accounts.owner_usdc.to_account_info(),
+        custody_ai,
+        seeds,
+        to_u64(wf.returned)?,
+    )?;
 
     let pool = &mut ctx.accounts.pool;
     let l = &mut ctx.accounts.listing;
@@ -189,7 +248,11 @@ pub fn liquidate_handler(ctx: Context<Liquidate>, amount: u64, min_output: u64) 
     }
     let mut remaining = wf.remaining_debt;
     if p.collateral == 0 {
-        p.status = if maturity { position_status::MATURITY_CLOSED } else { position_status::LIQUIDATED };
+        p.status = if maturity {
+            position_status::MATURITY_CLOSED
+        } else {
+            position_status::LIQUIDATED
+        };
         if p.debt_scaled > 0 {
             // No collateral left: the rest is bad debt. Reserve first, then lenders.
             let left = p.debt_scaled;
@@ -198,7 +261,12 @@ pub fn liquidate_handler(ctx: Context<Liquidate>, amount: u64, min_output: u64) 
             pool.total_borrow_scaled = pool.total_borrow_scaled.saturating_sub(left);
             let shortfall = to_u64(remaining)?;
             let (from_reserve, from_lenders) = write_off(pool, shortfall);
-            emit!(BadDebt { position: pkey, shortfall, from_reserve, from_lenders });
+            emit!(BadDebt {
+                position: pkey,
+                shortfall,
+                from_reserve,
+                from_lenders
+            });
             remaining = 0;
         }
     }
@@ -269,7 +337,10 @@ pub fn settle_resolved_handler(ctx: Context<SettleResolved>) -> Result<()> {
     let params = ctx.accounts.config.params;
     let m = load_market(&ctx.accounts.market.to_account_info())?;
     require!(m.resolved, PmcError::NotResolved);
-    require!(ctx.accounts.position.status == position_status::OPEN, PmcError::NothingToDo);
+    require!(
+        ctx.accounts.position.status == position_status::OPEN,
+        PmcError::NothingToDo
+    );
 
     let cash = ctx.accounts.vault.amount;
     accrue_pool(&mut ctx.accounts.pool, cash, &params, now)?;
@@ -308,8 +379,22 @@ pub fn settle_resolved_handler(ctx: Context<SettleResolved>) -> Result<()> {
     let custody_ai = ctx.accounts.custody.to_account_info();
     let from = ctx.accounts.custody_usdc.to_account_info();
     let tp = &ctx.accounts.token_program;
-    transfer_signed(tp, from.clone(), ctx.accounts.vault.to_account_info(), custody_ai.clone(), seeds, to_u64(debt_paid)?)?;
-    transfer_signed(tp, from, ctx.accounts.owner_usdc.to_account_info(), custody_ai, seeds, to_u64(returned)?)?;
+    transfer_signed(
+        tp,
+        from.clone(),
+        ctx.accounts.vault.to_account_info(),
+        custody_ai.clone(),
+        seeds,
+        to_u64(debt_paid)?,
+    )?;
+    transfer_signed(
+        tp,
+        from,
+        ctx.accounts.owner_usdc.to_account_info(),
+        custody_ai,
+        seeds,
+        to_u64(returned)?,
+    )?;
 
     let pool = &mut ctx.accounts.pool;
     let l = &mut ctx.accounts.listing;
@@ -322,7 +407,12 @@ pub fn settle_resolved_handler(ctx: Context<SettleResolved>) -> Result<()> {
     if shortfall > 0 {
         let s = to_u64(shortfall)?;
         let (from_reserve, from_lenders) = write_off(pool, s);
-        emit!(BadDebt { position: pkey, shortfall: s, from_reserve, from_lenders });
+        emit!(BadDebt {
+            position: pkey,
+            shortfall: s,
+            from_reserve,
+            from_lenders
+        });
     }
     if side == 0 {
         l.collateral_yes = l.collateral_yes.saturating_sub(collateral);
@@ -332,6 +422,11 @@ pub fn settle_resolved_handler(ctx: Context<SettleResolved>) -> Result<()> {
     p.collateral = 0;
     p.status = position_status::SETTLED;
     p.last_action_ts = now;
-    emit!(SettledResolved { position: pkey, proceeds: to_u64(proceeds)?, debt_paid: to_u64(debt_paid)?, returned: to_u64(returned)? });
+    emit!(SettledResolved {
+        position: pkey,
+        proceeds: to_u64(proceeds)?,
+        debt_paid: to_u64(debt_paid)?,
+        returned: to_u64(returned)?
+    });
     Ok(())
 }

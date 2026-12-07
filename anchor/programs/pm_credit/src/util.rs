@@ -29,14 +29,20 @@ pub fn rk<T>(r: risk::R<T>) -> Result<T> {
 pub fn load_market(ai: &AccountInfo) -> Result<pm_amm::accounts::Market> {
     require_keys_eq!(*ai.owner, pm_amm::ID, PmcError::InvalidMarket);
     let data = ai.try_borrow_data()?;
-    pm_amm::accounts::Market::try_deserialize(&mut &data[..]).map_err(|_| error!(PmcError::InvalidMarket))
+    pm_amm::accounts::Market::try_deserialize(&mut &data[..])
+        .map_err(|_| error!(PmcError::InvalidMarket))
 }
 
 /// CPI pm-AMM `accrue` so stored reserves are current for `now`.
-pub fn accrue_market<'info>(pm_amm_program: &AccountInfo<'info>, market: &AccountInfo<'info>) -> Result<()> {
+pub fn accrue_market<'info>(
+    pm_amm_program: &AccountInfo<'info>,
+    market: &AccountInfo<'info>,
+) -> Result<()> {
     pm_amm::cpi::accrue(CpiContext::new(
         pm_amm_program.key(),
-        pm_amm::cpi::accounts::Accrue { market: market.clone() },
+        pm_amm::cpi::accounts::Accrue {
+            market: market.clone(),
+        },
     ))
 }
 
@@ -54,8 +60,16 @@ pub fn fresh_snapshot(m: &pm_amm::accounts::Market, now: i64) -> Result<Snap> {
     let tau = m.end_ts - now;
     require!(tau > 0, PmcError::MarketEnded);
     let leff_bits = rk(risk::l_eff_bits(m.l_zero, tau))?;
-    let z_e9 = rk(risk::z_from_reserves(m.reserve_yes, m.reserve_no, leff_bits))?;
-    Ok(Snap { z_e9, leff_bits, tau })
+    let z_e9 = rk(risk::z_from_reserves(
+        m.reserve_yes,
+        m.reserve_no,
+        leff_bits,
+    ))?;
+    Ok(Snap {
+        z_e9,
+        leff_bits,
+        tau,
+    })
 }
 
 /// Accrue pool interest up to `now`. `cash` is the vault balance.

@@ -53,8 +53,14 @@ pub fn open_position_handler(ctx: Context<OpenPosition>, side: u8) -> Result<()>
     require!(!ctx.accounts.config.paused_all, PmcError::Paused);
     let now = Clock::get()?.unix_timestamp;
     let l = &ctx.accounts.listing;
-    require!(l.status == listing_status::ACTIVE, PmcError::ListingNotActive);
-    require!(l.phase(now) == Phase::BorrowOpen, PmcError::BorrowWindowClosed);
+    require!(
+        l.status == listing_status::ACTIVE,
+        PmcError::ListingNotActive
+    );
+    require!(
+        l.phase(now) == Phase::BorrowOpen,
+        PmcError::BorrowWindowClosed
+    );
     let p = &mut ctx.accounts.position;
     p.owner = ctx.accounts.owner.key();
     p.listing = l.key();
@@ -66,7 +72,12 @@ pub fn open_position_handler(ctx: Context<OpenPosition>, side: u8) -> Result<()>
     p.status = position_status::OPEN;
     p.bump = ctx.bumps.position;
     p.custody_bump = ctx.bumps.custody;
-    emit!(PositionOpened { position: p.key(), owner: p.owner, listing: p.listing, side });
+    emit!(PositionOpened {
+        position: p.key(),
+        owner: p.owner,
+        listing: p.listing,
+        side
+    });
     Ok(())
 }
 
@@ -104,8 +115,14 @@ pub fn side_mint(l: &Listing, side: u8) -> Pubkey {
 }
 
 fn add_listing_collateral(l: &mut Listing, side: u8, delta: i128) -> Result<()> {
-    let slot = if side == 0 { &mut l.collateral_yes } else { &mut l.collateral_no };
-    let v = (*slot as i128).checked_add(delta).ok_or(error!(PmcError::MathOverflow))?;
+    let slot = if side == 0 {
+        &mut l.collateral_yes
+    } else {
+        &mut l.collateral_no
+    };
+    let v = (*slot as i128)
+        .checked_add(delta)
+        .ok_or(error!(PmcError::MathOverflow))?;
     *slot = u64::try_from(v.max(0)).map_err(|_| error!(PmcError::MathOverflow))?;
     Ok(())
 }
@@ -115,12 +132,19 @@ pub fn deposit_collateral_handler(ctx: Context<DepositCollateral>, amount: u64) 
     require!(!ctx.accounts.config.paused_all, PmcError::Paused);
     let now = Clock::get()?.unix_timestamp;
     let l = &mut ctx.accounts.listing;
-    require!(l.status == listing_status::ACTIVE, PmcError::ListingNotActive);
-    require!(matches!(l.phase(now), Phase::BorrowOpen | Phase::BorrowClosed), PmcError::ForceCloseWindow);
+    require!(
+        l.status == listing_status::ACTIVE,
+        PmcError::ListingNotActive
+    );
+    require!(
+        matches!(l.phase(now), Phase::BorrowOpen | Phase::BorrowClosed),
+        PmcError::ForceCloseWindow
+    );
     let p = &mut ctx.accounts.position;
     require!(p.status == position_status::OPEN, PmcError::NothingToDo);
     require!(
-        l.collateral_yes as u128 + l.collateral_no as u128 + amount as u128 <= l.max_collateral as u128,
+        l.collateral_yes as u128 + l.collateral_no as u128 + amount as u128
+            <= l.max_collateral as u128,
         PmcError::ListingCollateralCap
     );
     transfer_user(
@@ -130,10 +154,17 @@ pub fn deposit_collateral_handler(ctx: Context<DepositCollateral>, amount: u64) 
         ctx.accounts.owner.to_account_info(),
         amount,
     )?;
-    p.collateral = p.collateral.checked_add(amount).ok_or(error!(PmcError::MathOverflow))?;
+    p.collateral = p
+        .collateral
+        .checked_add(amount)
+        .ok_or(error!(PmcError::MathOverflow))?;
     p.last_action_ts = now;
     add_listing_collateral(l, p.side, amount as i128)?;
-    emit!(CollateralDeposited { position: p.key(), amount, collateral_after: p.collateral });
+    emit!(CollateralDeposited {
+        position: p.key(),
+        amount,
+        collateral_after: p.collateral
+    });
     Ok(())
 }
 
@@ -177,8 +208,14 @@ pub fn borrow_handler(ctx: Context<Borrow>, amount: u64) -> Result<()> {
 
     {
         let l = &ctx.accounts.listing;
-        require!(l.status == listing_status::ACTIVE, PmcError::ListingNotActive);
-        require!(l.phase(now) == Phase::BorrowOpen, PmcError::BorrowWindowClosed);
+        require!(
+            l.status == listing_status::ACTIVE,
+            PmcError::ListingNotActive
+        );
+        require!(
+            l.phase(now) == Phase::BorrowOpen,
+            PmcError::BorrowWindowClosed
+        );
     }
 
     let market_ai = ctx.accounts.market.to_account_info();
@@ -198,25 +235,50 @@ pub fn borrow_handler(ctx: Context<Borrow>, amount: u64) -> Result<()> {
     let new_debt = debt + amount as u128;
     require!(new_debt >= params.min_debt as u128, PmcError::Dust);
 
-    let v = rk(risk::evaluate(p.side, p.collateral, snap.z_e9, l.ema_z_e9 as i128, snap.leff_bits, snap.tau, &params.risk()))?;
+    let v = rk(risk::evaluate(
+        p.side,
+        p.collateral,
+        snap.z_e9,
+        l.ema_z_e9 as i128,
+        snap.leff_bits,
+        snap.tau,
+        &params.risk(),
+    ))?;
     require!(v.depth_ok, PmcError::DepthCapExceeded);
     require!(new_debt <= v.borrow_limit, PmcError::ExceedsBorrowLimit);
 
     let add = rk(risk::scaled_up(amount as u128, idx))?;
     let listing_debt_after = rk(risk::debt_of(l.debt_scaled + add, idx))?;
-    require!(listing_debt_after <= l.max_debt as u128, PmcError::ListingDebtCap);
+    require!(
+        listing_debt_after <= l.max_debt as u128,
+        PmcError::ListingDebtCap
+    );
     let borrows_after = pool_borrows(pool)? + amount as u128;
-    require!(borrows_after <= params.global_debt_cap as u128, PmcError::GlobalDebtCap);
-    require!(amount <= cash.saturating_sub(pool.reserve), PmcError::PoolLiquidityLow);
+    require!(
+        borrows_after <= params.global_debt_cap as u128,
+        PmcError::GlobalDebtCap
+    );
+    require!(
+        amount <= cash.saturating_sub(pool.reserve),
+        PmcError::PoolLiquidityLow
+    );
     let util_after = risk::utilization_bps((cash - amount) as u128, borrows_after);
-    require!(util_after <= params.max_util_bps as u128, PmcError::UtilizationTooHigh);
+    require!(
+        util_after <= params.max_util_bps as u128,
+        PmcError::UtilizationTooHigh
+    );
 
     p.debt_scaled += add;
     p.last_action_ts = now;
     l.debt_scaled += add;
     pool.total_borrow_scaled += add;
     // EMA moves only after valuation, so a same-transaction pump cannot raise this borrow's limit.
-    l.ema_z_e9 = risk::ema_update(l.ema_z_e9 as i128, snap.z_e9, now - l.ema_ts, params.ema_tau_secs) as i64;
+    l.ema_z_e9 = risk::ema_update(
+        l.ema_z_e9 as i128,
+        snap.z_e9,
+        now - l.ema_ts,
+        params.ema_tau_secs,
+    ) as i64;
     l.ema_ts = now;
 
     let bump = pool.bump;
@@ -263,8 +325,18 @@ pub struct Repay<'info> {
 }
 
 /// Remove `paid` from a position's debt; returns scaled amount removed.
-pub fn reduce_debt(pool: &mut Pool, l: &mut Listing, p: &mut Position, paid: u128, debt: u128) -> Result<u128> {
-    let remove = if paid >= debt { p.debt_scaled } else { rk(risk::scaled_down(paid, pool.borrow_index))?.min(p.debt_scaled) };
+pub fn reduce_debt(
+    pool: &mut Pool,
+    l: &mut Listing,
+    p: &mut Position,
+    paid: u128,
+    debt: u128,
+) -> Result<u128> {
+    let remove = if paid >= debt {
+        p.debt_scaled
+    } else {
+        rk(risk::scaled_down(paid, pool.borrow_index))?.min(p.debt_scaled)
+    };
     p.debt_scaled -= remove;
     l.debt_scaled = l.debt_scaled.saturating_sub(remove);
     pool.total_borrow_scaled = pool.total_borrow_scaled.saturating_sub(remove);
@@ -292,7 +364,11 @@ pub fn repay_handler(ctx: Context<Repay>, amount: u64) -> Result<()> {
     reduce_debt(pool, &mut ctx.accounts.listing, p, pay, debt)?;
     p.last_action_ts = now;
     let debt_after = rk(risk::debt_of(p.debt_scaled, pool.borrow_index))?;
-    emit!(Repaid { position: p.key(), amount: pay64, debt_after: to_u64(debt_after)? });
+    emit!(Repaid {
+        position: p.key(),
+        amount: pay64,
+        debt_after: to_u64(debt_after)?
+    });
     Ok(())
 }
 
@@ -345,12 +421,23 @@ pub fn withdraw_collateral_handler(ctx: Context<WithdrawCollateral>, amount: u64
     let debt = rk(risk::debt_of(p.debt_scaled, idx))?;
     if debt > 0 {
         let l = &ctx.accounts.listing;
-        require!(matches!(l.phase(now), Phase::BorrowOpen | Phase::BorrowClosed), PmcError::ForceCloseWindow);
+        require!(
+            matches!(l.phase(now), Phase::BorrowOpen | Phase::BorrowClosed),
+            PmcError::ForceCloseWindow
+        );
         let market_ai = ctx.accounts.market.to_account_info();
         accrue_market(&ctx.accounts.pm_amm_program.to_account_info(), &market_ai)?;
         let snap = fresh_snapshot(&load_market(&market_ai)?, now)?;
         let after = p.collateral - amount;
-        let v = rk(risk::evaluate(p.side, after, snap.z_e9, l.ema_z_e9 as i128, snap.leff_bits, snap.tau, &params.risk()))?;
+        let v = rk(risk::evaluate(
+            p.side,
+            after,
+            snap.z_e9,
+            l.ema_z_e9 as i128,
+            snap.leff_bits,
+            snap.tau,
+            &params.risk(),
+        ))?;
         require!(debt <= v.borrow_limit, PmcError::ExceedsBorrowLimit);
     }
 
@@ -371,7 +458,11 @@ pub fn withdraw_collateral_handler(ctx: Context<WithdrawCollateral>, amount: u64
     let side = p.side;
     let after = p.collateral;
     add_listing_collateral(&mut ctx.accounts.listing, side, -(amount as i128))?;
-    emit!(CollateralWithdrawn { position: pkey, amount, collateral_after: after });
+    emit!(CollateralWithdrawn {
+        position: pkey,
+        amount,
+        collateral_after: after
+    });
     Ok(())
 }
 
@@ -413,7 +504,11 @@ pub fn close_position_handler(ctx: Context<ClosePosition>) -> Result<()> {
     ] {
         token::close_account(CpiContext::new_with_signer(
             ctx.accounts.token_program.key(),
-            CloseAccount { account: acc, destination: ctx.accounts.owner.to_account_info(), authority: ctx.accounts.custody.to_account_info() },
+            CloseAccount {
+                account: acc,
+                destination: ctx.accounts.owner.to_account_info(),
+                authority: ctx.accounts.custody.to_account_info(),
+            },
             seeds,
         ))?;
     }

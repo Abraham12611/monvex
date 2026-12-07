@@ -17,7 +17,11 @@ pub struct InitConfig<'info> {
     pub system_program: Program<'info, System>,
 }
 
-pub fn init_config_handler(ctx: Context<InitConfig>, params: Params, guardian: Pubkey) -> Result<()> {
+pub fn init_config_handler(
+    ctx: Context<InitConfig>,
+    params: Params,
+    guardian: Pubkey,
+) -> Result<()> {
     require!(params.validate(), PmcError::InvalidParams);
     let c = &mut ctx.accounts.config;
     c.admin = ctx.accounts.admin.key();
@@ -85,7 +89,11 @@ pub struct AdminOrGuardian<'info> {
 }
 
 /// Admin may set any flags. Guardian may only pause (never unpause).
-pub fn set_flags_handler(ctx: Context<AdminOrGuardian>, paused_borrow: bool, paused_all: bool) -> Result<()> {
+pub fn set_flags_handler(
+    ctx: Context<AdminOrGuardian>,
+    paused_borrow: bool,
+    paused_all: bool,
+) -> Result<()> {
     let c = &mut ctx.accounts.config;
     let s = ctx.accounts.signer.key();
     if s == c.admin {
@@ -117,9 +125,18 @@ pub struct ListMarket<'info> {
     pub system_program: Program<'info, System>,
 }
 
-pub fn list_market_handler(ctx: Context<ListMarket>, borrow_cutoff_secs: u32, force_close_secs: u32, max_collateral: u64, max_debt: u64) -> Result<()> {
+pub fn list_market_handler(
+    ctx: Context<ListMarket>,
+    borrow_cutoff_secs: u32,
+    force_close_secs: u32,
+    max_collateral: u64,
+    max_debt: u64,
+) -> Result<()> {
     let now = Clock::get()?.unix_timestamp;
-    require!(force_close_secs >= 60 && force_close_secs < borrow_cutoff_secs, PmcError::InvalidParams);
+    require!(
+        force_close_secs >= 60 && force_close_secs < borrow_cutoff_secs,
+        PmcError::InvalidParams
+    );
 
     let market_ai = ctx.accounts.market.to_account_info();
     accrue_market(&ctx.accounts.pm_amm_program.to_account_info(), &market_ai)?;
@@ -127,8 +144,15 @@ pub fn list_market_handler(ctx: Context<ListMarket>, borrow_cutoff_secs: u32, fo
     require!(!m.resolved, PmcError::MarketResolved);
     require!(m.l_zero > 0, PmcError::InvalidMarket);
     require_keys_eq!(m.group, Pubkey::default(), PmcError::MarketAttachedToGroup);
-    require_keys_eq!(m.collateral_mint, ctx.accounts.config.usdc_mint, PmcError::WrongCollateralMint);
-    require!(m.end_ts - now > borrow_cutoff_secs as i64 + 300, PmcError::MarketTooShort);
+    require_keys_eq!(
+        m.collateral_mint,
+        ctx.accounts.config.usdc_mint,
+        PmcError::WrongCollateralMint
+    );
+    require!(
+        m.end_ts - now > borrow_cutoff_secs as i64 + 300,
+        PmcError::MarketTooShort
+    );
     let snap = fresh_snapshot(&m, now)?;
 
     let l = &mut ctx.accounts.listing;
@@ -149,7 +173,11 @@ pub fn list_market_handler(ctx: Context<ListMarket>, borrow_cutoff_secs: u32, fo
     l.ema_z_e9 = snap.z_e9 as i64;
     l.ema_ts = now;
     l.bump = ctx.bumps.listing;
-    emit!(ListingCreated { listing: l.key(), market: l.market, end_ts: l.end_ts });
+    emit!(ListingCreated {
+        listing: l.key(),
+        market: l.market,
+        end_ts: l.end_ts
+    });
     Ok(())
 }
 
@@ -163,14 +191,25 @@ pub struct SetListing<'info> {
 }
 
 /// Admin may set anything. Guardian may only wind down/close and lower caps.
-pub fn set_listing_handler(ctx: Context<SetListing>, status: u8, max_collateral: u64, max_debt: u64) -> Result<()> {
+pub fn set_listing_handler(
+    ctx: Context<SetListing>,
+    status: u8,
+    max_collateral: u64,
+    max_debt: u64,
+) -> Result<()> {
     require!(status <= listing_status::CLOSED, PmcError::InvalidParams);
     let s = ctx.accounts.signer.key();
     let c = &ctx.accounts.config;
     let l = &mut ctx.accounts.listing;
     if s == c.guardian && s != c.admin {
-        require!(status != listing_status::ACTIVE || l.status == listing_status::ACTIVE, PmcError::Unauthorized);
-        require!(max_collateral <= l.max_collateral && max_debt <= l.max_debt, PmcError::Unauthorized);
+        require!(
+            status != listing_status::ACTIVE || l.status == listing_status::ACTIVE,
+            PmcError::Unauthorized
+        );
+        require!(
+            max_collateral <= l.max_collateral && max_debt <= l.max_debt,
+            PmcError::Unauthorized
+        );
     } else {
         require_keys_eq!(s, c.admin, PmcError::Unauthorized);
     }
