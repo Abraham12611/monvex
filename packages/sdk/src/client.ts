@@ -7,7 +7,7 @@ import {
   SystemProgram,
   TransactionInstruction,
 } from "@solana/web3.js";
-import { ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID, getAssociatedTokenAddressSync } from "@solana/spl-token";
+import { ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID, createAssociatedTokenAccountIdempotentInstruction, getAssociatedTokenAddressSync } from "@solana/spl-token";
 import idl from "./idl/pm_credit.json";
 import { COMPUTE_LIMIT, PM_AMM_PROGRAM_ID, PM_AMM_PROTOCOL_DAO, SEEDS } from "./constants";
 import * as risk from "./risk";
@@ -266,7 +266,9 @@ export class MonvexClient {
       minOutput: bn(minOut),
       creatorAuthority: l.marketAuthority,
     } as any);
-    return Array.isArray(ix) ? ix : [ix];
+    // pm-AMM swap needs the user's YES and NO token accounts to exist whatever the direction.
+    const pre = [l.yesMint, l.noMint, this.usdcMint].map((m) => createAssociatedTokenAccountIdempotentInstruction(owner, ata(m, owner), owner, m));
+    return [...pre, ...(Array.isArray(ix) ? ix : [ix])];
   }
 
   async openPositionIx(owner: PublicKey, l: ListingView, side: 0 | 1) {
