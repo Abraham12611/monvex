@@ -19,7 +19,7 @@ async function waitToast(re, ms = 90_000) {
   for (;;) {
     const t = await toasts();
     if (re.test(t)) return t;
-    if (/: (?!done)/.test(t) && /err|refused|failed|Connect|not/i.test(t) && !/…/.test(t)) return t;
+    if (/: (?!done)/.test(t) && /err|refused|failed|Connect|not/i.test(t) && !/â€¦/.test(t)) return t;
     if (Date.now() - t0 > ms) return `TIMEOUT: ${t}`;
     await page.waitForTimeout(1500);
   }
@@ -33,8 +33,12 @@ await snap("01-landing");
 await page.getByRole("button", { name: "Use demo wallet" }).click();
 log("demo wallet created");
 await page.getByRole("button", { name: "Get test funds" }).click();
-await page.waitForTimeout(12_000);
-log("chip:", await page.locator(".chip").innerText());
+for (let i = 0; i < 40; i++) {
+  const chip = await page.locator(".chip").innerText();
+  if (!/0\.00 USDC/.test(chip) && !/0\.000 SOL/.test(chip)) break;
+  await page.waitForTimeout(2000);
+}
+log("chip:", (await page.locator(".chip").innerText()).replace(/\s+/g, " "));
 
 await page.goto(`${URL}/markets`, { waitUntil: "networkidle" });
 await page.waitForSelector("tr.click", { timeout: 60_000 });

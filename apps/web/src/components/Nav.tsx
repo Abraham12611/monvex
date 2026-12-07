@@ -24,7 +24,7 @@ export function Nav() {
   return (
     <header className="nav">
       <Link href="/" className="brand">
-        <span className="logo">◆</span> {BRAND.name}
+        <span className="logo">â—†</span> {BRAND.name}
       </Link>
       <nav>
         {LINKS.map(([href, label]) => (
@@ -48,7 +48,7 @@ export function Nav() {
 }
 
 function WalletChip() {
-  const { signer, mode, useBurner, forgetBurner } = useMonvex();
+  const { signer, mode, useBurner, forgetBurner, refresh } = useMonvex();
   const bal = useBalances(signer?.publicKey);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
@@ -66,7 +66,9 @@ function WalletChip() {
     try {
       const r = await fetch("/api/faucet", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet: signer.publicKey.toBase58() }) });
       const j = await r.json();
-      setMsg(j.ok ? `+${j.amount ?? 1000} test USDC` : j.error ?? "Faucet refused");
+      setMsg(j.ok ? `+${j.amount ?? 1000} test USDC${j.note ? ` ${j.note}` : ""}` : j.error ?? "Faucet refused");
+      refresh();
+      setTimeout(refresh, 4000);
     } catch (e: any) {
       setMsg(String(e?.message ?? e));
     } finally {
@@ -76,13 +78,13 @@ function WalletChip() {
   return (
     <div className="chip" title={signer?.publicKey.toBase58()}>
       <span className="muted">{mode === "burner" ? "Demo wallet" : "Wallet"}</span> {signer ? short(signer.publicKey.toBase58()) : ""}
-      <span className="sep">·</span> {usdc(bal.data?.usdc ?? 0n)} USDC <span className="sep">·</span> {(bal.data?.sol ?? 0).toFixed(3)} SOL
+      <span className="sep">Â·</span> {usdc(bal.data?.usdc ?? 0n)} USDC <span className="sep">Â·</span> {(bal.data?.sol ?? 0).toFixed(3)} SOL
       <button className="btn tiny" disabled={busy} onClick={fund}>
-        {busy ? "…" : "Get test funds"}
+        {busy ? "â€¦" : "Get test funds"}
       </button>
       {mode === "burner" && (
         <button className="btn tiny ghost" onClick={forgetBurner} title="Forget this demo wallet">
-          ✕
+          âœ•
         </button>
       )}
       {msg && <span className="chip-msg">{msg}</span>}
@@ -94,7 +96,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div>
-        {BRAND.name} · {BRAND.tagline}
+        {BRAND.name} Â· {BRAND.tagline}
       </div>
       <div className="muted">
         Unaudited software on Solana {CLUSTER}. Test funds only. Built on{" "}
