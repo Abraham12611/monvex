@@ -47,7 +47,7 @@ Lifecycle per market: **borrow window** → **borrow cutoff** (no new debt) → 
 |---|---|
 | **Deployed on devnet**: program `4LFeZaPt9HTiMHTCmbwE9D1K6RmuTP32Bsr4Cx6um44f`, 4 listed markets, seeded pool, keeper in GitHub Actions | [`evidence/devnet-state.json`](evidence/devnet-state.json) |
 | **Devnet run, 19/19 steps**: buy YES on pm-AMM, open, deposit, borrow, over-limit refused, repay, withdraw; second borrower at 95% of the limit, healthy liquidation refused, three price shocks, then liquidation via pm-AMM (sold 174.78 YES for 61.41 USDC: bonus 1.84, debt 46.92 repaid, 12.65 returned, no bad debt) | [`evidence/devnet-evidence.json`](evidence/devnet-evidence.json) (explorer links) |
-| **Judge path in a real browser** on the live site: demo wallet, test funds, buy YES, borrow, position shown Safe (HF 2.67) | `apps/web/e2e/judge-path.mjs`, [`docs/screenshots`](docs/screenshots) |
+| **Judge path in a real browser** on the live site: demo wallet, test funds, buy YES, borrow, position shown Safe (HF 2.67) | `apps/web/e2e/judge-path.mjs` |
 | A Monvex PDA signs pm-AMM `swap` by CPI and receives USDC | `anchor/tests/s1-spike.ts`; 446k–563k CU per sale |
 | Full lifecycle against the real pm-AMM binary: supply, buy, deposit, borrow, refusals (over limit, unsafe withdraw, healthy liquidation, after cutoff, after end), repay, withdraw, price shock, liquidation, maturity close, resolution, settlement, lender exit with interest | `anchor/tests/lifecycle.ts` → [`evidence/local-lifecycle.json`](evidence/local-lifecycle.json): **30/30 steps passed** |
 | Liquidation example | sold 1,609.93 YES into pm-AMM for 652.04 USDC: bonus 19.56, debt repaid 353.50, returned to borrower 278.98, no bad debt |

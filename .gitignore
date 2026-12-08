@@ -27,3 +27,7 @@ risk-sim/__pycache__/
 
 # Averon wallets (never commit)
 averon/keys/
+
+# Kept locally, not published
+averon/
+docs/
